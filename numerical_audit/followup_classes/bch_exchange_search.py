@@ -47,7 +47,7 @@ class PairCache:
 
 
 def bch_coefficients(cache: PairCache, order: list[int]) -> Coefficients:
-    """Signed coefficient map for written order, which is the reverse of playback order."""
+    """Sum oriented commutators in the supplied list order. The audit passes chronology."""
     total: Coefficients = {}
     for a, b in combinations(order, 2):
         cache.accumulate(total, a, b, 1)

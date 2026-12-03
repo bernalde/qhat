@@ -77,8 +77,17 @@ class BCHExchangeTests(unittest.TestCase):
             {((0, "X"),): 2}, {((0, "X"), (1, "Z")): 3},
             {((0, "Z"),): 1, ((0, "Y"),): -4}, {((1, "X"),): 2},
         ]
-        self.assertFalse(PairCache.build(blocks).distinct_masks)
-        self.verify_toy_moves(blocks)
+        fixtures = {
+            "repeated and mixed": blocks,
+            # Every block is homogeneous, but the first two share a mask.
+            "repeated only": [blocks[0], blocks[1], blocks[3]],
+            # Two masks across two blocks, so a cardinality check alone passes.
+            "mixed with equal cardinality": [blocks[2], {((0, "X"),): 3}],
+        }
+        for description, fixture in fixtures.items():
+            with self.subTest(description=description):
+                self.assertFalse(PairCache.build(fixture).distinct_masks)
+                self.verify_toy_moves(fixture)
 
     def test_trivial_lists_strict_ties_and_whole_sweep_budgets(self):
         z = {((0, "Z"),): 1}
