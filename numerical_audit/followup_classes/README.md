@@ -186,3 +186,37 @@ before each timer and cyclic collection is paused while timing. The score
 sweep rebuilds its input by the same orientation method every time. After
 the timed repetitions, the script compares the complete exact score tables
 and checks the archived order against direct sparse candidate updates.
+
+### Measured results on the eight archived cases
+
+The table reports median process CPU time over five repeats using logical CPU
+30 on an Intel Xeon w5-2565X with Python 3.12.12 on WSL2. The
+[raw receipt](results/bch_pair_benchmark.json) gives all samples, wall
+times, min–max ranges, the clean run revision, and source and fixture SHA-256
+digests. The orientation and score columns use the archived adjacent order.
+The receipt also includes the class-lexicographic and seeded orders.
+
+| Case | Block pairs visited / nonzero | Pauli word pairs | Cold reference (ms) | Cold packed (ms) | BCH orientation, all / nonzero (ms) | Full swap sweep (ms) | Reachable cache (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CH₂O 1.00 | 595 / 524 | 29,080 | 24.78 | 15.16 | 3.67 / 2.64 | 8.41 | 1.82 |
+| CH₂O 1.25 | 595 / 524 | 29,080 | 28.20 | 14.81 | 2.49 / 2.46 | 10.48 | 1.82 |
+| H₂S 1.00 | 595 / 524 | 29,080 | 23.16 | 11.07 | 2.92 / 3.21 | 10.08 | 1.81 |
+| H₂S 1.25 | 595 / 532 | 35,104 | 26.91 | 17.31 | 2.81 / 4.34 | 13.86 | 1.86 |
+| HCN 1.00 | 1,953 / 1,784 | 94,696 | 71.16 | 40.99 | 8.80 / 8.56 | 46.62 | 4.47 |
+| HCN 1.25 | 1,953 / 1,784 | 94,696 | 63.73 | 34.27 | 9.45 / 8.21 | 43.22 | 4.46 |
+| SiH₄ 1.00 | 8,001 / 7,242 | 346,504 | 293.13 | 160.61 | 41.57 / 43.10 | 251.35 | 13.78 |
+| SiH₄ 1.25 | 8,001 / 7,286 | 336,920 | 280.45 | 154.55 | 48.06 / 37.78 | 230.26 | 13.90 |
+
+At the measured medians, the reference builder took 1.55–2.09 times as
+long as the packed builder. For SiH₄, the packed build took
+155–161 ms. A fresh cache query in the archived
+order took about 278–293 ms when adding the all-pair
+orientation and full-sweep medians. Each sweep compared 8,001 endpoint
+exchanges. A whole query can therefore cost more than building the cache on
+these instances. Reusing the cache for three orders removes two builds and
+keeps the per-order orientation and scoring work.
+
+Direct candidate shifts took 6.04–6.05 s on the two SiH₄
+archived orders, with one measurement per case. The complete score tables
+agreed exactly. The packed builder and nonzero-only orientation are
+benchmark variants.
