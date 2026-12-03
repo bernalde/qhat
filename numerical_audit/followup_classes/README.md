@@ -165,3 +165,34 @@ fixture parsing, imports, equality checks, and state propagation. The script
 clears Pauli lookup tables before each cold build, alternates builder order,
 and independently compares the archived order’s entire score table with
 direct sparse candidate updates.
+
+### Measured results on the eight archived cases
+
+The table uses median process CPU time in milliseconds over five repeats on
+one Intel Xeon w5-2565X logical CPU, with Python 3.12.12 on WSL2. See the
+[raw receipt](results/bch_pair_benchmark.json) for fixture and source hashes,
+the run revision, every sample, wall times, and min–max ranges. Orientation
+and scoring columns use the archived adjacent order. The receipt also
+records the class-lexicographic and seeded orders.
+
+| Case | Block pairs visited / nonzero | Pauli word pairs | Cold reference (ms) | Cold packed (ms) | BCH orientation, all / nonzero (ms) | Full swap sweep (ms) | Reachable cache (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CH₂O 1.00 | 595 / 524 | 29,080 | 22.17 | 15.40 | 2.85 / 2.22 | 9.47 | 1.82 |
+| CH₂O 1.25 | 595 / 524 | 29,080 | 27.48 | 14.51 | 2.49 / 2.44 | 10.44 | 1.82 |
+| H₂S 1.00 | 595 / 524 | 29,080 | 29.82 | 11.42 | 2.23 / 2.30 | 8.98 | 1.81 |
+| H₂S 1.25 | 595 / 532 | 35,104 | 33.46 | 15.42 | 2.81 / 2.42 | 9.82 | 1.86 |
+| HCN 1.00 | 1,953 / 1,784 | 94,696 | 79.21 | 34.83 | 10.30 / 8.97 | 50.15 | 4.47 |
+| HCN 1.25 | 1,953 / 1,784 | 94,696 | 90.71 | 38.56 | 10.71 / 10.04 | 47.59 | 4.46 |
+| SiH₄ 1.00 | 8,001 / 7,242 | 346,504 | 318.05 | 172.37 | 46.16 / 48.00 | 291.84 | 13.78 |
+| SiH₄ 1.25 | 8,001 / 7,286 | 336,920 | 295.60 | 160.39 | 41.82 / 50.52 | 267.38 | 13.90 |
+
+The packed generation medians were 1.44–2.61 times faster than the current
+builder. Iterating only nonzero commutators saved orientation time on some
+cases and cost more on both 127-block cases. Once cached, each new order
+costs a BCH refresh and a score sweep. Three queries from the same cache
+avoid two cold builds. For SiH₄ 1.00 this represents roughly 345 ms of CPU
+at the measured packed-build median. Each largest cached sweep evaluates
+8,001 endpoint pairs. The direct sparse shifts for those choices took
+6.73–7.07 s on the two SiH₄ archived orders in one measurement each.
+Exact cache coefficient maps and complete candidate score tables agreed.
+The packed builder and sparse refresh measured here are benchmark variants.
