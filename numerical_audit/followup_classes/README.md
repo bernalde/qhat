@@ -112,6 +112,9 @@ python numerical_audit/followup_classes/recheck_saved.py \
   --run /tmp/new-bch-exchange-audit --output /tmp/new-bch-exchange-recheck.json
 ```
 
+The independent replay command uses NumPy and SciPy alone. It needs no QHAT
+import path.
+
 The default case set is the archived eight and includes HCN scale-1 anchors
 at 50 and 200 steps alongside the 100-step comparison. Repeat `--case` to
 select specific archived cases. All selected schedules are frozen before any
@@ -147,58 +150,39 @@ enumerates endpoint positions in the current order. It uses the cached
 commutators to score all `N(N-1)/2` exchanges and select the best candidate.
 These are two distinct passes over pairs with different work per pair.
 A changed schedule leaves the block-label commutators usable. It changes the
-current BCH polynomial and the scores of possible exchanges.
+current BCH polynomial and the scores of possible exchanges. Cache reuse
+is in memory within one process. A separate invocation, a changed block
+partition, or changed coefficients requires a new cache.
 
-From the QHAT root, prepare the same Python environment as above and run
+For block sizes `p_i`, generation checks `sum_{i<j} p_i p_j` word pairs.
+Stored maps grow with the number of nonzero block pairs and their total
+coefficient support. The sweep stores a quadratic table of endpoint scores.
+Its work also depends on how many pairs contribute to each shared Pauli
+word, since the scorer evaluates corrections between those pairs.
+
+Use the same Python environment as above. The QHAT coefficient module imports
+OpenFermion and NumPy, while the timed commutator work uses Python integers.
+From the repository root, choose a logical CPU available to your process
+with `taskset -pc $$`. The reference run used logical CPU 30.
 
 ```sh
-PYTHONPATH=.. python -B numerical_audit/followup_classes/bch_pair_benchmark.py \
+taskset -c 30 env PYTHONPATH=.. python -B \
+  numerical_audit/followup_classes/bch_pair_benchmark.py \
   --repeats 5 --output /tmp/new-bch-pair-benchmark.json
+PYTHONPATH=.. python -B -m unittest discover \
+  -s numerical_audit/followup_classes -p 'test*.py' -v
 ```
 
-The JSON preserves raw CPU and wall clock samples and their medians and
-ranges, fixture/source hashes, the counts of possible and nonzero pairs,
-and the number of cached coefficient entries. Reachable Python object size
-counts shared cache objects once. It excludes temporary maps, the global
-Pauli lookup tables, library memory, and peak allocation. The timers exclude
-fixture parsing, imports, equality checks, and state propagation. The script
-clears Pauli lookup tables before each cold build, alternates builder order,
-and independently compares the archived order’s entire score table with
-direct sparse candidate updates.
-
-### Measured results on the eight archived cases
-
-The table uses median process CPU time in milliseconds over five repeats on
-one Intel Xeon w5-2565X logical CPU, with Python 3.12.12 on WSL2. See the
-[raw receipt](results/bch_pair_benchmark.json) for fixture and source hashes,
-the run revision, every sample, wall times, and min–max ranges. The raw
-`git_head` identifies the original timing run. Published commit
-`ca118ae6ccffbbbb4c67cd10e8297c93e0d39a8b` has the same source tree.
-Orientation and scoring columns use the archived adjacent order. The raw
-data also records the class-lexicographic and seeded orders.
-
-| Case | Block pairs visited / nonzero | Pauli word pairs | Cold reference (ms) | Cold packed (ms) | BCH orientation, all / nonzero (ms) | Full swap sweep (ms) | Reachable cache (MiB) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| CH₂O 1.00 | 595 / 524 | 29,080 | 22.17 | 15.40 | 2.85 / 2.22 | 9.47 | 1.82 |
-| CH₂O 1.25 | 595 / 524 | 29,080 | 27.48 | 14.51 | 2.49 / 2.44 | 10.44 | 1.82 |
-| H₂S 1.00 | 595 / 524 | 29,080 | 29.82 | 11.42 | 2.23 / 2.30 | 8.98 | 1.81 |
-| H₂S 1.25 | 595 / 532 | 35,104 | 33.46 | 15.42 | 2.81 / 2.42 | 9.82 | 1.86 |
-| HCN 1.00 | 1,953 / 1,784 | 94,696 | 79.21 | 34.83 | 10.30 / 8.97 | 50.15 | 4.47 |
-| HCN 1.25 | 1,953 / 1,784 | 94,696 | 90.71 | 38.56 | 10.71 / 10.04 | 47.59 | 4.46 |
-| SiH₄ 1.00 | 8,001 / 7,242 | 346,504 | 318.05 | 172.37 | 46.16 / 48.00 | 291.84 | 13.78 |
-| SiH₄ 1.25 | 8,001 / 7,286 | 336,920 | 295.60 | 160.39 | 41.82 / 50.52 | 267.38 | 13.90 |
-
-The current builder took 1.44–2.61 times as long as the packed builder
-when comparing median generation times. The reference builder ran first
-on each fixture's initial repetition, and that sample was its slowest
-on every fixture. Using the last four repetitions for both builders
-gives median-time ratios of 1.63–2.27. All samples are retained.
-Iterating only nonzero commutators saved orientation time on some
-cases and cost more on both 127-block cases. Once cached, each new order
-costs a BCH refresh and a score sweep. Three queries from the same cache
-avoid two cold builds. For SiH₄ 1.00 this represents roughly 345 ms of CPU
-at the measured packed-build median. Each largest cached sweep evaluates
-8,001 endpoint pairs. The direct sparse shifts for those choices took
-6.73–7.07 s on the two SiH₄ archived orders in one measurement each.
-Exact cache coefficient maps and complete candidate score tables agreed.
-The packed builder and sparse refresh measured here are benchmark variants.
+The JSON preserves raw process CPU and elapsed wall samples with medians and
+ranges, fixture/source hashes, worktree status, affinity, and counts of
+possible pairs, nonzero pairs, and coefficient entries. Reachable Python
+object size counts shared cache objects once and excludes temporary maps,
+global Pauli lookup tables, library memory, and peak allocation. Timers
+exclude fixture parsing, imports, equality checks, and state propagation.
+The script clears the two Pauli lookup tables before each cold build and
+alternates builder order. Both orientation methods read the same packed
+cache and run in alternating order. Python cyclic garbage is collected
+before each timer and cyclic collection is paused while timing. The score
+sweep rebuilds its input by the same orientation method every time. After
+the timed repetitions, the script compares the complete exact score tables
+and checks the archived order against direct sparse candidate updates.

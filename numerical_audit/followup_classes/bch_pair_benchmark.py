@@ -3,11 +3,14 @@
 
 import os
 
-for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
-    os.environ[variable] = "1"
+THREAD_VARIABLES = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS")
+if __name__ == "__main__":
+    for variable in THREAD_VARIABLES:
+        os.environ[variable] = "1"
 
 import argparse
 from collections import defaultdict
+import gc
 import hashlib
 import importlib.metadata
 from itertools import combinations
@@ -36,6 +39,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SEED = 20261203
 ORDER_NAMES = ("class_lex", "archived_adjacent", "seeded_permutation")
+MEASURED_SOURCES = (
+    "numerical_audit/followup_classes/bch_pair_benchmark.py",
+    "numerical_audit/followup_classes/bch_exchange_search.py",
+    "numerical_audit/followup_classes/exact_blocks.py",
+    "analysis/fermionic_coefficients.py",
+)
 
 
 def packed_pair_cache(blocks: list[Coefficients]) -> PairCache:
@@ -77,9 +86,16 @@ def orient_nonzero_pairs(cache: PairCache, order: list[int]) -> Coefficients:
 
 
 def measure(operation, *arguments):
-    cpu, wall = process_time_ns(), perf_counter_ns()
-    result = operation(*arguments)
-    return result, {"cpu_ns": process_time_ns() - cpu, "wall_ns": perf_counter_ns() - wall}
+    gc.collect()
+    was_enabled = gc.isenabled()
+    gc.disable()
+    try:
+        cpu, wall = process_time_ns(), perf_counter_ns()
+        result = operation(*arguments)
+        elapsed = {"cpu_ns": process_time_ns() - cpu, "wall_ns": perf_counter_ns() - wall}
+    finally:
+        (gc.enable if was_enabled else gc.disable)()
+    return result, elapsed
 
 
 def summarize(samples):
@@ -135,6 +151,23 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def source_hashes():
+    return {name: sha256(ROOT / name) for name in MEASURED_SOURCES}
+
+
+def git_state():
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    dirty = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True)
+    return head, bool(dirty)
+
+
+def package_version(name):
+    try:
+        return importlib.metadata.version(name)
+    except importlib.metadata.PackageNotFoundError:
+        return None
+
+
 def cpu_model():
     system = Path("/proc/cpuinfo")
     if system.is_file():
@@ -169,53 +202,62 @@ def benchmark_case(case, comparison, adjacent, repetitions):
         for name in orders
     }
     builders = {"reference": PairCache.build, "packed": packed_pair_cache}
-    orders_results = {}
+    orientation_methods = {
+        "orientation_all_pairs": bch_coefficients,
+        "orientation_nonzero_pairs": orient_nonzero_pairs,
+    }
     for repetition in range(repetitions):
         caches = {}
         variants = ("reference", "packed") if repetition % 2 == 0 else ("packed", "reference")
         for variant in variants:
             caches[variant], sample = build_cold(builders[variant], blocks)
             generation[variant].append(sample)
-        reference, packed = caches["reference"], caches["packed"]
-        if reference != packed:
+        packed = caches["packed"]
+        if caches["reference"] != packed:
             raise AssertionError(f"{case}: prepared kernel differs from the reference cache.")
+        del caches
         if not packed.distinct_masks:
             raise ValueError(f"{case}: optimized score benchmark requires distinct flip masks.")
 
-        # All queried orders use the same canonical block-pair cache.
+        # Both orientation algorithms read exactly the same cache object and
+        # neither leaves a result live during the next timing. Keep the scorer's
+        # input construction fixed as the timed orientation order alternates.
+        orientation_order = tuple(orientation_methods)
+        if repetition % 2:
+            orientation_order = orientation_order[::-1]
         for name, order in orders.items():
-            original, elapsed = measure(bch_coefficients, reference, order)
-            query[name]["orientation_all_pairs"].append(elapsed)
-            current, elapsed = measure(orient_nonzero_pairs, packed, order)
-            query[name]["orientation_nonzero_pairs"].append(elapsed)
-            if current != original:
-                raise AssertionError(f"{case}/{name}: nonzero-pair orientation altered coefficients.")
-            (scores, (positions, delta)), elapsed = measure(
-                score_sweep, packed, order, current, exchange_scores
-            )
+            for method in orientation_order:
+                oriented, elapsed = measure(orientation_methods[method], packed, order)
+                query[name][method].append(elapsed)
+                del oriented
+            current = bch_coefficients(packed, order)
+            result, elapsed = measure(score_sweep, packed, order, current, exchange_scores)
             query[name]["score_sweep"].append(elapsed)
-            if len(scores) != candidates:
-                raise AssertionError(f"{case}/{name}: incomplete score table.")
-            if repetition == 0:
-                verified = exchange_scores(reference, order, original)
-                if scores != verified:
-                    raise AssertionError(f"{case}/{name}: prepared cache altered candidate scores.")
-                orders_results[name] = {
-                    "order": order, "best_positions_zero_based": positions,
-                    "best_score_change_integer": str(delta), "bch_l1_integer": str(l1(current)),
-                }
+            del result, current
+        del packed
 
-    # Time this intentionally slower reference once per case. It rebuilds each
-    # candidate shift from cached pair maps rather than using prefix corrections.
-    archived_order = orders["archived_adjacent"]
-    current = bch_coefficients(reference, archived_order)
-    if l1(current) != int(archived["final_l1_integer"]):
-        raise AssertionError(f"{case}: historical unchanged score could not be recovered.")
-    (direct, _), direct_timing = measure(
-        score_sweep, reference, archived_order, current, direct_exchange_scores
-    )
-    if direct != exchange_scores(packed, archived_order, current):
-        raise AssertionError(f"{case}: batched scores differ from the direct candidate shifts.")
+    # Verify after all repetitions. The direct archived-order comparison is
+    # timed separately once and uses the same input as the batched validation.
+    reference, packed = PairCache.build(blocks), packed_pair_cache(blocks)
+    orders_results = {}
+    for name, order in orders.items():
+        current = bch_coefficients(packed, order)
+        original = bch_coefficients(reference, order)
+        if current != original or orient_nonzero_pairs(packed, order) != current:
+            raise AssertionError(f"{case}/{name}: oriented BCH coefficient maps differ.")
+        scores, (positions, delta) = score_sweep(packed, order, current, exchange_scores)
+        if len(scores) != candidates or scores != exchange_scores(reference, order, original):
+            raise AssertionError(f"{case}/{name}: invalid complete candidate score table.")
+        orders_results[name] = {
+            "order": order, "best_positions_zero_based": positions,
+            "best_score_change_integer": str(delta), "bch_l1_integer": str(l1(current)),
+        }
+        if name == "archived_adjacent":
+            if l1(current) != int(archived["final_l1_integer"]):
+                raise AssertionError(f"{case}: historical unchanged score could not be recovered.")
+            (direct, _), direct_timing = measure(score_sweep, packed, order, current, direct_exchange_scores)
+            if scores != direct:
+                raise AssertionError(f"{case}: batched scores differ from the direct candidate shifts.")
 
     term_counts = list(map(len, blocks))
     return {
@@ -265,21 +307,25 @@ def main():
 
     # Match the existing class-audit limit for the largest fixed fixtures.
     resource.setrlimit(resource.RLIMIT_AS, (6 * 1024**3, 6 * 1024**3))
+    head, dirty = git_state()
+    affinity = sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None
     result = {
-        "version": "bch-pair-benchmark-v1",
+        "version": "bch-pair-benchmark-v2",
         "parent_manifest_sha256": parent_sha, "adjacent_manifest_sha256": sha256(adjacent_path),
-        "source_sha256": {name: sha256(HERE / name) for name in (
-            "bch_pair_benchmark.py", "bch_exchange_search.py", "exact_blocks.py"
-        )},
-        "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        "source_sha256": source_hashes(),
+        "git_head": head, "git_dirty": dirty,
         "python": sys.version, "platform": platform.platform(), "cpu": cpu_model(),
-        "cpu_affinity_count": len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
-        "openfermion": importlib.metadata.version("openfermion"),
-        "environment_threads": 1, "seed": SEED, "repetitions": args.repeats,
+        "cpu_affinity": affinity,
+        "cpu_affinity_count": len(affinity) if affinity is not None else None,
+        "dependencies": {name: package_version(name) for name in ("numpy", "openfermion")},
+        "thread_environment": {name: os.environ.get(name) for name in THREAD_VARIABLES},
+        "seed": SEED, "repetitions": args.repeats,
         "units": "nanoseconds (per-process CPU and elapsed wall clocks), bytes for reachable cache size",
         "scope": (
             "Clear input/output Pauli lookup caches before each cold pair build. "
-            "Reuse the fixed block-pair cache for the three different orders. "
+            "Collect Python cyclic garbage before each timer and pause cyclic GC inside it. "
+            "Alternate builders and orientation methods. Use one packed cache for both "
+            "orientation methods across three orders per repetition. "
             "The score sweep enumerates endpoint choices and selects the minimum candidate. "
             "Exclude parsing, imports, provenance, exact equality checks, and propagation from timers. "
             "Reachable Python cache data excludes scratch maps, input, runtime library, and cache-building peaks."
@@ -296,6 +342,11 @@ def main():
             f"packed {row['generation']['packed']['cpu_ns']['median'] / 1e6:.2f} ms",
             flush=True,
         )
+    if source_hashes() != result["source_sha256"]:
+        raise RuntimeError("Benchmark source changed during timing.")
+    final_head, result["git_dirty_at_end"] = git_state()
+    if final_head != head:
+        raise RuntimeError("Benchmark revision changed during timing.")
     with args.output.open("x") as output:
         json.dump(result, output, indent=2, allow_nan=False)
         output.write("\n")
