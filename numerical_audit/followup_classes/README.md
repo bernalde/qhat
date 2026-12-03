@@ -171,9 +171,11 @@ direct sparse candidate updates.
 The table uses median process CPU time in milliseconds over five repeats on
 one Intel Xeon w5-2565X logical CPU, with Python 3.12.12 on WSL2. See the
 [raw receipt](results/bch_pair_benchmark.json) for fixture and source hashes,
-the run revision, every sample, wall times, and min–max ranges. Orientation
-and scoring columns use the archived adjacent order. The receipt also
-records the class-lexicographic and seeded orders.
+the run revision, every sample, wall times, and min–max ranges. The raw
+`git_head` identifies the original timing run. Published commit
+`ca118ae6ccffbbbb4c67cd10e8297c93e0d39a8b` has the same source tree.
+Orientation and scoring columns use the archived adjacent order. The raw
+data also records the class-lexicographic and seeded orders.
 
 | Case | Block pairs visited / nonzero | Pauli word pairs | Cold reference (ms) | Cold packed (ms) | BCH orientation, all / nonzero (ms) | Full swap sweep (ms) | Reachable cache (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -186,8 +188,12 @@ records the class-lexicographic and seeded orders.
 | SiH₄ 1.00 | 8,001 / 7,242 | 346,504 | 318.05 | 172.37 | 46.16 / 48.00 | 291.84 | 13.78 |
 | SiH₄ 1.25 | 8,001 / 7,286 | 336,920 | 295.60 | 160.39 | 41.82 / 50.52 | 267.38 | 13.90 |
 
-The packed generation medians were 1.44–2.61 times faster than the current
-builder. Iterating only nonzero commutators saved orientation time on some
+The current builder took 1.44–2.61 times as long as the packed builder
+when comparing median generation times. The reference builder ran first
+on each fixture's initial repetition, and that sample was its slowest
+on every fixture. Using the last four repetitions for both builders
+gives median-time ratios of 1.63–2.27. All samples are retained.
+Iterating only nonzero commutators saved orientation time on some
 cases and cost more on both 127-block cases. Once cached, each new order
 costs a BCH refresh and a score sweep. Three queries from the same cache
 avoid two cold builds. For SiH₄ 1.00 this represents roughly 345 ms of CPU
