@@ -130,3 +130,38 @@ the Pauli L1 norm. The recorded signed sum follows the serialized chronological
 list. Reading the evolution as a written matrix product reverses that list
 and negates the signed sum. The norm and the score change of each corresponding
 candidate are invariant under that reversal.
+
+## Benchmark caching and endpoint scoring
+
+Build the commutator cache once for a set of blocks with fixed coefficients.
+Generation visits all `N(N-1)/2` unordered block-label pairs and stores
+only nonzero commutators. The benchmark compares the audit’s current builder
+with an opt-in exact builder that prepares Pauli masks once, skips commuting
+word pairs, and accumulates integer coefficients by output masks before
+decoding surviving words. Both builders retain the same cache entries.
+
+The benchmark reuses those entries for the class-lexicographic order, the
+archived adjacent order, and a seeded permutation. It times orientation of the
+signed BCH polynomial and a full swap score sweep separately. The sweep
+enumerates endpoint positions in the current order. It uses the cached
+commutators to score all `N(N-1)/2` exchanges and select the best candidate.
+These are two distinct passes over pairs with different work per pair.
+A changed schedule leaves the block-label commutators usable. It changes the
+current BCH polynomial and the scores of possible exchanges.
+
+From the QHAT root, prepare the same Python environment as above and run
+
+```sh
+PYTHONPATH=.. python -B numerical_audit/followup_classes/bch_pair_benchmark.py \
+  --repeats 5 --output /tmp/new-bch-pair-benchmark.json
+```
+
+The JSON preserves raw CPU and wall clock samples and their medians and
+ranges, fixture/source hashes, the counts of possible and nonzero pairs,
+and the number of cached coefficient entries. Reachable Python object size
+counts shared cache objects once. It excludes temporary maps, the global
+Pauli lookup tables, library memory, and peak allocation. The timers exclude
+fixture parsing, imports, equality checks, and state propagation. The script
+clears Pauli lookup tables before each cold build, alternates builder order,
+and independently compares the archived order’s entire score table with
+direct sparse candidate updates.
