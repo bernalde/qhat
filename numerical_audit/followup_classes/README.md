@@ -78,3 +78,55 @@ Frobenius bound idea remains a future theoretical direction, with no extra
 experiment. JW comparators sort their float64 simulation coefficients;
 canonical parent priorities use the exact dyadic parent weights. This
 interface detail and all resulting schedules are explicitly saved.
+
+## Exact best endpoint exchange
+
+The opt-in exchange audit replays the frozen comparison targets with five
+methods. These are class lexicographic, the historical adjacent order, and
+fresh best-improvement adjacent, insertion, and all-pairs searches. The
+three new searches start from class lexicographic order, use the same global
+signed BCH coefficient L1 objective, and retain the lexicographically first
+pair of positions on a tie. Stop after a complete sweep with no strict
+improvement or at a declared cap. The historical input files are read as
+archived.
+
+For written positions `i < j`, let `C_ij = -2[G_i,G_j]`. Exchanging the
+endpoints shifts the BCH polynomial by `C_ij` and `C_ik + C_kj` for every
+interior position `k`. The direct implementation assembles this sparse shift.
+For distinct complete flip masks, the optimized implementation computes
+interval sums of single-pair score changes using scalar prefixes. For each
+word, nonzero pair contributions have disjoint endpoints. Two such pairs
+overlap in exactly one candidate when their outer endpoints are on different
+pairs. The scorer corrects the sum of single-pair magnitudes for that candidate.
+The general direct scorer handles repeated or mixed masks. Insertion keeps
+the order of every unit except the one moved.
+
+From the QHAT repository root, run with the pinned replay environment:
+
+```sh
+PYTHONPATH=.. python numerical_audit/followup_classes/bch_exchange_audit.py \
+  --parent-run numerical_audit/followup_classes/results/comparison \
+  --adjacent-run numerical_audit/followup_classes/results/bch_supplement \
+  --output /tmp/new-bch-exchange-audit --max-moves 20 --search-cpu-seconds 2
+python numerical_audit/followup_classes/recheck_saved.py \
+  --run /tmp/new-bch-exchange-audit --output /tmp/new-bch-exchange-recheck.json
+```
+
+The default case set is the archived eight and includes HCN scale-1 anchors
+at 50 and 200 steps alongside the 100-step comparison. Repeat `--case` to
+select specific archived cases. All selected schedules are frozen before any
+propagation. Use `--prepare-only` to record just the frozen schedules. An
+optional `--max-evaluations` bounds examined positions per case and new method.
+The driver checks caps at sweep boundaries, records work spent on over-budget
+sweeps, and discards their proposed moves. Cache setup is shared and outside
+the search allowance. Trace files record setup, search, and final exact
+verification separately, and the per-arm constructor field charges the
+three phases. Propagation time is recorded separately. Comparison menus such as
+the historical two-pass method do not claim a construction budget match.
+
+BCH arithmetic uses exact integer coefficients of the commutator divided by
+the imaginary unit. Restore the square of the input dyadic denominator for
+the Pauli L1 norm. The recorded signed sum follows the serialized chronological
+list. Reading the evolution as a written matrix product reverses that list
+and negates the signed sum. The norm and the score change of each corresponding
+candidate are invariant under that reversal.
