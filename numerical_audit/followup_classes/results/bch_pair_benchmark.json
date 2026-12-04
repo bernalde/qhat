@@ -1,0 +1,4989 @@
+{
+  "version": "bch-pair-benchmark-v2",
+  "parent_manifest_sha256": "69085a15233366da583bd15eede74005e31b196c07b626aef577670e0debf9a0",
+  "adjacent_manifest_sha256": "8137998520dcfebba9ce5ed4cd4449f8c37c724bc783265d1b25685dc71fb6b2",
+  "source_sha256": {
+    "numerical_audit/followup_classes/bch_pair_benchmark.py": "aab5d6b8c0a9edde7cee1a57065023f4ae0b6635e43b42c5d256ee79090a6094",
+    "numerical_audit/followup_classes/bch_exchange_search.py": "7c1292bb819dc950601023b3367af0e77f3983c0996d592415d0e15ac4b23d6c",
+    "numerical_audit/followup_classes/exact_blocks.py": "708f0882b243efcba17afa84ebc17102c1ce8663c699c09ba16b6c1508049ba3",
+    "analysis/fermionic_coefficients.py": "e7a851a3f62dbda9fe6da23fee545fd4631b311630e28c8e77384d3da9a5f3fd"
+  },
+  "git_head": "b25cb722f20cdd58fb7f393f3ac809a99faabc25",
+  "git_dirty": false,
+  "python": "3.12.12 (main, Feb 12 2026, 00:42:14) [Clang 21.1.4 ]",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) w5-2565X",
+  "cpu_affinity": [
+    30
+  ],
+  "cpu_affinity_count": 1,
+  "dependencies": {
+    "numpy": "2.5.3",
+    "openfermion": "1.8.1"
+  },
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  },
+  "seed": 20261203,
+  "repetitions": 5,
+  "units": "nanoseconds (per-process CPU and elapsed wall clocks), bytes for reachable cache size",
+  "scope": "Clear input/output Pauli lookup caches before each cold pair build. Collect Python cyclic garbage before each timer and pause cyclic GC inside it. Alternate builders and orientation methods. Use one packed cache for both orientation methods across three orders per repetition. The score sweep enumerates endpoint choices and selects the minimum candidate. Exclude parsing, imports, provenance, exact equality checks, and propagation from timers. Reachable Python cache data excludes scratch maps, input, runtime library, and cache-building peaks.",
+  "cases": [
+    {
+      "case": "CH2O_s1.00",
+      "input_design_sha256": "1605fd8f6c1968e66b2eb444acc307bcf23c50c4362fb8f8093c007fa5753159",
+      "adjacent_design_sha256": "52f04a2c6688beacaf20b857e723caee6485c212337d1646178ca73a517368f4",
+      "blocks": 35,
+      "pauli_words": 251,
+      "block_pairs_visited_per_build": 595,
+      "pauli_word_pairs_visited_per_build": 29080,
+      "nonzero_block_pairs": 524,
+      "cached_coefficients": 8296,
+      "cache_reachable_python_bytes": 1908652,
+      "generation": {
+        "reference": {
+          "samples": [
+            {
+              "cpu_ns": 19659518,
+              "wall_ns": 19659662
+            },
+            {
+              "cpu_ns": 24778677,
+              "wall_ns": 24778750
+            },
+            {
+              "cpu_ns": 23621578,
+              "wall_ns": 23621024
+            },
+            {
+              "cpu_ns": 27385042,
+              "wall_ns": 27384771
+            },
+            {
+              "cpu_ns": 31182335,
+              "wall_ns": 31181787
+            }
+          ],
+          "cpu_ns": {
+            "min": 19659518,
+            "median": 24778677,
+            "max": 31182335
+          },
+          "wall_ns": {
+            "min": 19659662,
+            "median": 24778750,
+            "max": 31181787
+          }
+        },
+        "packed": {
+          "samples": [
+            {
+              "cpu_ns": 16753658,
+              "wall_ns": 16753582
+            },
+            {
+              "cpu_ns": 15160524,
+              "wall_ns": 15159887
+            },
+            {
+              "cpu_ns": 18234019,
+              "wall_ns": 18234975
+            },
+            {
+              "cpu_ns": 12948647,
+              "wall_ns": 12949033
+            },
+            {
+              "cpu_ns": 10806755,
+              "wall_ns": 10806390
+            }
+          ],
+          "cpu_ns": {
+            "min": 10806755,
+            "median": 15160524,
+            "max": 18234019
+          },
+          "wall_ns": {
+            "min": 10806390,
+            "median": 15159887,
+            "max": 18234975
+          }
+        }
+      },
+      "orders": {
+        "class_lex": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "best_positions_zero_based": [
+            0,
+            7
+          ],
+          "best_score_change_integer": "-19040135744504124958296680354807101325312",
+          "bch_l1_integer": "691730572530604818194767280852982580740096",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2612172,
+                "wall_ns": 2611620
+              },
+              {
+                "cpu_ns": 4098787,
+                "wall_ns": 4100621
+              },
+              {
+                "cpu_ns": 2217267,
+                "wall_ns": 2216341
+              },
+              {
+                "cpu_ns": 3897492,
+                "wall_ns": 3898411
+              },
+              {
+                "cpu_ns": 3298266,
+                "wall_ns": 3299445
+              }
+            ],
+            "cpu_ns": {
+              "min": 2217267,
+              "median": 3298266,
+              "max": 4098787
+            },
+            "wall_ns": {
+              "min": 2216341,
+              "median": 3299445,
+              "max": 4100621
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2080259,
+                "wall_ns": 2080598
+              },
+              {
+                "cpu_ns": 3656687,
+                "wall_ns": 3655787
+              },
+              {
+                "cpu_ns": 2242677,
+                "wall_ns": 2242642
+              },
+              {
+                "cpu_ns": 2527350,
+                "wall_ns": 2526503
+              },
+              {
+                "cpu_ns": 3814469,
+                "wall_ns": 3814158
+              }
+            ],
+            "cpu_ns": {
+              "min": 2080259,
+              "median": 2527350,
+              "max": 3814469
+            },
+            "wall_ns": {
+              "min": 2080598,
+              "median": 2526503,
+              "max": 3814158
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 7713566,
+                "wall_ns": 7713298
+              },
+              {
+                "cpu_ns": 9975502,
+                "wall_ns": 9975084
+              },
+              {
+                "cpu_ns": 12277425,
+                "wall_ns": 12277048
+              },
+              {
+                "cpu_ns": 8090429,
+                "wall_ns": 8089983
+              },
+              {
+                "cpu_ns": 14857953,
+                "wall_ns": 14856837
+              }
+            ],
+            "cpu_ns": {
+              "min": 7713566,
+              "median": 9975502,
+              "max": 14857953
+            },
+            "wall_ns": {
+              "min": 7713298,
+              "median": 9975084,
+              "max": 14856837
+            }
+          }
+        },
+        "archived_adjacent": {
+          "order": [
+            1,
+            2,
+            4,
+            3,
+            5,
+            0,
+            7,
+            6,
+            9,
+            11,
+            10,
+            8,
+            12,
+            13,
+            15,
+            14,
+            18,
+            16,
+            19,
+            17,
+            22,
+            20,
+            21,
+            23,
+            25,
+            27,
+            24,
+            29,
+            26,
+            30,
+            28,
+            33,
+            32,
+            31,
+            34
+          ],
+          "best_positions_zero_based": [
+            6,
+            29
+          ],
+          "best_score_change_integer": "-3635456188350108508672534218757307138048",
+          "bch_l1_integer": "668247807342706695980478247736997355356160",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 3668607,
+                "wall_ns": 3668642
+              },
+              {
+                "cpu_ns": 3819045,
+                "wall_ns": 3823873
+              },
+              {
+                "cpu_ns": 3665959,
+                "wall_ns": 3665676
+              },
+              {
+                "cpu_ns": 2556064,
+                "wall_ns": 2554887
+              },
+              {
+                "cpu_ns": 2456630,
+                "wall_ns": 2461532
+              }
+            ],
+            "cpu_ns": {
+              "min": 2456630,
+              "median": 3665959,
+              "max": 3819045
+            },
+            "wall_ns": {
+              "min": 2461532,
+              "median": 3665676,
+              "max": 3823873
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2129795,
+                "wall_ns": 2129916
+              },
+              {
+                "cpu_ns": 2147235,
+                "wall_ns": 2145677
+              },
+              {
+                "cpu_ns": 3995502,
+                "wall_ns": 3994846
+              },
+              {
+                "cpu_ns": 2641443,
+                "wall_ns": 2640343
+              },
+              {
+                "cpu_ns": 3178019,
+                "wall_ns": 3177077
+              }
+            ],
+            "cpu_ns": {
+              "min": 2129795,
+              "median": 2641443,
+              "max": 3995502
+            },
+            "wall_ns": {
+              "min": 2129916,
+              "median": 2640343,
+              "max": 3994846
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 8273945,
+                "wall_ns": 8273326
+              },
+              {
+                "cpu_ns": 8409779,
+                "wall_ns": 8409909
+              },
+              {
+                "cpu_ns": 9995740,
+                "wall_ns": 9994885
+              },
+              {
+                "cpu_ns": 7748713,
+                "wall_ns": 7749135
+              },
+              {
+                "cpu_ns": 9843042,
+                "wall_ns": 9843286
+              }
+            ],
+            "cpu_ns": {
+              "min": 7748713,
+              "median": 8409779,
+              "max": 9995740
+            },
+            "wall_ns": {
+              "min": 7749135,
+              "median": 8409909,
+              "max": 9994885
+            }
+          }
+        },
+        "seeded_permutation": {
+          "order": [
+            26,
+            16,
+            1,
+            12,
+            3,
+            31,
+            18,
+            22,
+            0,
+            6,
+            10,
+            24,
+            23,
+            7,
+            15,
+            30,
+            5,
+            29,
+            21,
+            25,
+            14,
+            13,
+            27,
+            20,
+            28,
+            4,
+            32,
+            17,
+            33,
+            9,
+            34,
+            19,
+            11,
+            2,
+            8
+          ],
+          "best_positions_zero_based": [
+            23,
+            33
+          ],
+          "best_score_change_integer": "-13710934378566634811232407117499771895808",
+          "bch_l1_integer": "688784563418077405725212996244689036886016",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 4253295,
+                "wall_ns": 4253927
+              },
+              {
+                "cpu_ns": 4508974,
+                "wall_ns": 4509129
+              },
+              {
+                "cpu_ns": 4382192,
+                "wall_ns": 4383157
+              },
+              {
+                "cpu_ns": 4055790,
+                "wall_ns": 4056881
+              },
+              {
+                "cpu_ns": 4165527,
+                "wall_ns": 4165491
+              }
+            ],
+            "cpu_ns": {
+              "min": 4055790,
+              "median": 4253295,
+              "max": 4508974
+            },
+            "wall_ns": {
+              "min": 4056881,
+              "median": 4253927,
+              "max": 4509129
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2374627,
+                "wall_ns": 2373527
+              },
+              {
+                "cpu_ns": 2327580,
+                "wall_ns": 2327506
+              },
+              {
+                "cpu_ns": 3204923,
+                "wall_ns": 3201961
+              },
+              {
+                "cpu_ns": 3240815,
+                "wall_ns": 3239888
+              },
+              {
+                "cpu_ns": 3531308,
+                "wall_ns": 3530521
+              }
+            ],
+            "cpu_ns": {
+              "min": 2327580,
+              "median": 3204923,
+              "max": 3531308
+            },
+            "wall_ns": {
+              "min": 2327506,
+              "median": 3201961,
+              "max": 3530521
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 7885247,
+                "wall_ns": 7884792
+              },
+              {
+                "cpu_ns": 8530676,
+                "wall_ns": 8529648
+              },
+              {
+                "cpu_ns": 10288866,
+                "wall_ns": 10287524
+              },
+              {
+                "cpu_ns": 9420726,
+                "wall_ns": 9421000
+              },
+              {
+                "cpu_ns": 12353403,
+                "wall_ns": 12353061
+              }
+            ],
+            "cpu_ns": {
+              "min": 7885247,
+              "median": 9420726,
+              "max": 12353403
+            },
+            "wall_ns": {
+              "min": 7884792,
+              "median": 9421000,
+              "max": 12353061
+            }
+          }
+        }
+      },
+      "archived_direct_score_sweep_one_sample": {
+        "cpu_ns": 110056265,
+        "wall_ns": 110056409
+      }
+    },
+    {
+      "case": "CH2O_s1.25",
+      "input_design_sha256": "555650fef0378c7278d11057fd837ef44457a9e24a1e9b5ef54d318c69dd553d",
+      "adjacent_design_sha256": "4d0dec531d9968cfb59caa2faf36124247b8ad6e5e9d260d43ccd818301571b9",
+      "blocks": 35,
+      "pauli_words": 251,
+      "block_pairs_visited_per_build": 595,
+      "pauli_word_pairs_visited_per_build": 29080,
+      "nonzero_block_pairs": 524,
+      "cached_coefficients": 8296,
+      "cache_reachable_python_bytes": 1911628,
+      "generation": {
+        "reference": {
+          "samples": [
+            {
+              "cpu_ns": 24726677,
+              "wall_ns": 24726372
+            },
+            {
+              "cpu_ns": 29161815,
+              "wall_ns": 29162483
+            },
+            {
+              "cpu_ns": 24810821,
+              "wall_ns": 24810727
+            },
+            {
+              "cpu_ns": 33951139,
+              "wall_ns": 33951737
+            },
+            {
+              "cpu_ns": 28197564,
+              "wall_ns": 28198714
+            }
+          ],
+          "cpu_ns": {
+            "min": 24726677,
+            "median": 28197564,
+            "max": 33951139
+          },
+          "wall_ns": {
+            "min": 24726372,
+            "median": 28198714,
+            "max": 33951737
+          }
+        },
+        "packed": {
+          "samples": [
+            {
+              "cpu_ns": 11633537,
+              "wall_ns": 11633667
+            },
+            {
+              "cpu_ns": 18617143,
+              "wall_ns": 18617362
+            },
+            {
+              "cpu_ns": 16683359,
+              "wall_ns": 16683292
+            },
+            {
+              "cpu_ns": 14811223,
+              "wall_ns": 14814145
+            },
+            {
+              "cpu_ns": 11195314,
+              "wall_ns": 11195763
+            }
+          ],
+          "cpu_ns": {
+            "min": 11195314,
+            "median": 14811223,
+            "max": 18617143
+          },
+          "wall_ns": {
+            "min": 11195763,
+            "median": 14814145,
+            "max": 18617362
+          }
+        }
+      },
+      "orders": {
+        "class_lex": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "best_positions_zero_based": [
+            0,
+            7
+          ],
+          "best_score_change_integer": "-118090140156219618672598179857859448733696",
+          "bch_l1_integer": "3174531935555213636373621943940096933232640",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 4054865,
+                "wall_ns": 4055293
+              },
+              {
+                "cpu_ns": 2506638,
+                "wall_ns": 2506210
+              },
+              {
+                "cpu_ns": 2607616,
+                "wall_ns": 2607575
+              },
+              {
+                "cpu_ns": 3219287,
+                "wall_ns": 3219490
+              },
+              {
+                "cpu_ns": 2369241,
+                "wall_ns": 2369063
+              }
+            ],
+            "cpu_ns": {
+              "min": 2369241,
+              "median": 2607616,
+              "max": 4054865
+            },
+            "wall_ns": {
+              "min": 2369063,
+              "median": 2607575,
+              "max": 4055293
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2212978,
+                "wall_ns": 2213677
+              },
+              {
+                "cpu_ns": 2562486,
+                "wall_ns": 2563404
+              },
+              {
+                "cpu_ns": 3957479,
+                "wall_ns": 3957134
+              },
+              {
+                "cpu_ns": 2436324,
+                "wall_ns": 2435736
+              },
+              {
+                "cpu_ns": 4181078,
+                "wall_ns": 4181202
+              }
+            ],
+            "cpu_ns": {
+              "min": 2212978,
+              "median": 2562486,
+              "max": 4181078
+            },
+            "wall_ns": {
+              "min": 2213677,
+              "median": 2563404,
+              "max": 4181202
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 8146035,
+                "wall_ns": 8145958
+              },
+              {
+                "cpu_ns": 10254506,
+                "wall_ns": 10254528
+              },
+              {
+                "cpu_ns": 11684602,
+                "wall_ns": 11690917
+              },
+              {
+                "cpu_ns": 8363494,
+                "wall_ns": 8364006
+              },
+              {
+                "cpu_ns": 10498642,
+                "wall_ns": 10499175
+              }
+            ],
+            "cpu_ns": {
+              "min": 8146035,
+              "median": 10254506,
+              "max": 11684602
+            },
+            "wall_ns": {
+              "min": 8145958,
+              "median": 10254528,
+              "max": 11690917
+            }
+          }
+        },
+        "archived_adjacent": {
+          "order": [
+            2,
+            0,
+            4,
+            1,
+            6,
+            7,
+            3,
+            9,
+            5,
+            10,
+            8,
+            11,
+            12,
+            14,
+            13,
+            15,
+            16,
+            19,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23,
+            24,
+            26,
+            25,
+            27,
+            30,
+            29,
+            28,
+            32,
+            31,
+            33,
+            34
+          ],
+          "best_positions_zero_based": [
+            1,
+            2
+          ],
+          "best_score_change_integer": "-31982609810776123452087789605971486965760",
+          "bch_l1_integer": "3078518443125229736382648789282014630281216",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 3880713,
+                "wall_ns": 3880860
+              },
+              {
+                "cpu_ns": 2493098,
+                "wall_ns": 2491256
+              },
+              {
+                "cpu_ns": 2455830,
+                "wall_ns": 2455235
+              },
+              {
+                "cpu_ns": 3650789,
+                "wall_ns": 3651278
+              },
+              {
+                "cpu_ns": 2426629,
+                "wall_ns": 2427188
+              }
+            ],
+            "cpu_ns": {
+              "min": 2426629,
+              "median": 2493098,
+              "max": 3880713
+            },
+            "wall_ns": {
+              "min": 2427188,
+              "median": 2491256,
+              "max": 3880860
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2461117,
+                "wall_ns": 2462757
+              },
+              {
+                "cpu_ns": 2407803,
+                "wall_ns": 2407235
+              },
+              {
+                "cpu_ns": 3626876,
+                "wall_ns": 3626702
+              },
+              {
+                "cpu_ns": 4475930,
+                "wall_ns": 4475416
+              },
+              {
+                "cpu_ns": 2436808,
+                "wall_ns": 2435490
+              }
+            ],
+            "cpu_ns": {
+              "min": 2407803,
+              "median": 2461117,
+              "max": 4475930
+            },
+            "wall_ns": {
+              "min": 2407235,
+              "median": 2462757,
+              "max": 4475416
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 9751442,
+                "wall_ns": 9752354
+              },
+              {
+                "cpu_ns": 8833004,
+                "wall_ns": 8832338
+              },
+              {
+                "cpu_ns": 10479979,
+                "wall_ns": 10480234
+              },
+              {
+                "cpu_ns": 11587740,
+                "wall_ns": 11586048
+              },
+              {
+                "cpu_ns": 12151383,
+                "wall_ns": 12149574
+              }
+            ],
+            "cpu_ns": {
+              "min": 8833004,
+              "median": 10479979,
+              "max": 12151383
+            },
+            "wall_ns": {
+              "min": 8832338,
+              "median": 10480234,
+              "max": 12149574
+            }
+          }
+        },
+        "seeded_permutation": {
+          "order": [
+            26,
+            16,
+            1,
+            12,
+            3,
+            31,
+            18,
+            22,
+            0,
+            6,
+            10,
+            24,
+            23,
+            7,
+            15,
+            30,
+            5,
+            29,
+            21,
+            25,
+            14,
+            13,
+            27,
+            20,
+            28,
+            4,
+            32,
+            17,
+            33,
+            9,
+            34,
+            19,
+            11,
+            2,
+            8
+          ],
+          "best_positions_zero_based": [
+            8,
+            21
+          ],
+          "best_score_change_integer": "-81221510926667254692715761290994050662400",
+          "bch_l1_integer": "3224474407827282476633181363047923244105728",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2592420,
+                "wall_ns": 2593155
+              },
+              {
+                "cpu_ns": 3108347,
+                "wall_ns": 3109512
+              },
+              {
+                "cpu_ns": 2560825,
+                "wall_ns": 2560975
+              },
+              {
+                "cpu_ns": 4725422,
+                "wall_ns": 4725661
+              },
+              {
+                "cpu_ns": 2768765,
+                "wall_ns": 2767859
+              }
+            ],
+            "cpu_ns": {
+              "min": 2560825,
+              "median": 2768765,
+              "max": 4725422
+            },
+            "wall_ns": {
+              "min": 2560975,
+              "median": 2767859,
+              "max": 4725661
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 3712604,
+                "wall_ns": 3676679
+              },
+              {
+                "cpu_ns": 2366667,
+                "wall_ns": 2365769
+              },
+              {
+                "cpu_ns": 2180238,
+                "wall_ns": 2179318
+              },
+              {
+                "cpu_ns": 3043720,
+                "wall_ns": 3043813
+              },
+              {
+                "cpu_ns": 3102990,
+                "wall_ns": 3102533
+              }
+            ],
+            "cpu_ns": {
+              "min": 2180238,
+              "median": 3043720,
+              "max": 3712604
+            },
+            "wall_ns": {
+              "min": 2179318,
+              "median": 3043813,
+              "max": 3676679
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 14682955,
+                "wall_ns": 14682773
+              },
+              {
+                "cpu_ns": 9041943,
+                "wall_ns": 9042896
+              },
+              {
+                "cpu_ns": 8913143,
+                "wall_ns": 8913069
+              },
+              {
+                "cpu_ns": 12205308,
+                "wall_ns": 12204434
+              },
+              {
+                "cpu_ns": 10823956,
+                "wall_ns": 10824251
+              }
+            ],
+            "cpu_ns": {
+              "min": 8913143,
+              "median": 10823956,
+              "max": 14682955
+            },
+            "wall_ns": {
+              "min": 8913069,
+              "median": 10824251,
+              "max": 14682773
+            }
+          }
+        }
+      },
+      "archived_direct_score_sweep_one_sample": {
+        "cpu_ns": 104840938,
+        "wall_ns": 104839837
+      }
+    },
+    {
+      "case": "H2S_s1.00",
+      "input_design_sha256": "9e4ba0988cc00c061094b73d73c3009050786e72cf0a1d5ac8c72d0dfeef4f11",
+      "adjacent_design_sha256": "2ee7d0b76b324fecaa9d2a82f5030f7a747415c0f06060e836b1000570994336",
+      "blocks": 35,
+      "pauli_words": 251,
+      "block_pairs_visited_per_build": 595,
+      "pauli_word_pairs_visited_per_build": 29080,
+      "nonzero_block_pairs": 524,
+      "cached_coefficients": 8296,
+      "cache_reachable_python_bytes": 1902140,
+      "generation": {
+        "reference": {
+          "samples": [
+            {
+              "cpu_ns": 22379914,
+              "wall_ns": 22379105
+            },
+            {
+              "cpu_ns": 23155775,
+              "wall_ns": 23156124
+            },
+            {
+              "cpu_ns": 22762932,
+              "wall_ns": 22762841
+            },
+            {
+              "cpu_ns": 25678612,
+              "wall_ns": 25679721
+            },
+            {
+              "cpu_ns": 23847647,
+              "wall_ns": 23847529
+            }
+          ],
+          "cpu_ns": {
+            "min": 22379914,
+            "median": 23155775,
+            "max": 25678612
+          },
+          "wall_ns": {
+            "min": 22379105,
+            "median": 23156124,
+            "max": 25679721
+          }
+        },
+        "packed": {
+          "samples": [
+            {
+              "cpu_ns": 9937578,
+              "wall_ns": 9938539
+            },
+            {
+              "cpu_ns": 13277648,
+              "wall_ns": 13277862
+            },
+            {
+              "cpu_ns": 11847328,
+              "wall_ns": 12056066
+            },
+            {
+              "cpu_ns": 11067789,
+              "wall_ns": 11067708
+            },
+            {
+              "cpu_ns": 10530665,
+              "wall_ns": 10531329
+            }
+          ],
+          "cpu_ns": {
+            "min": 9937578,
+            "median": 11067789,
+            "max": 13277648
+          },
+          "wall_ns": {
+            "min": 9938539,
+            "median": 11067708,
+            "max": 13277862
+          }
+        }
+      },
+      "orders": {
+        "class_lex": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "best_positions_zero_based": [
+            8,
+            34
+          ],
+          "best_score_change_integer": "-1197480395155372160580777627770503168000",
+          "bch_l1_integer": "61918595277861300133933942943575719354368",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2749606,
+                "wall_ns": 2750209
+              },
+              {
+                "cpu_ns": 4766163,
+                "wall_ns": 4766326
+              },
+              {
+                "cpu_ns": 4264404,
+                "wall_ns": 4264377
+              },
+              {
+                "cpu_ns": 3265027,
+                "wall_ns": 3265663
+              },
+              {
+                "cpu_ns": 2787653,
+                "wall_ns": 2788664
+              }
+            ],
+            "cpu_ns": {
+              "min": 2749606,
+              "median": 3265027,
+              "max": 4766163
+            },
+            "wall_ns": {
+              "min": 2750209,
+              "median": 3265663,
+              "max": 4766326
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2221090,
+                "wall_ns": 2220025
+              },
+              {
+                "cpu_ns": 3713219,
+                "wall_ns": 3713395
+              },
+              {
+                "cpu_ns": 3429028,
+                "wall_ns": 3429512
+              },
+              {
+                "cpu_ns": 3880333,
+                "wall_ns": 3879630
+              },
+              {
+                "cpu_ns": 3633372,
+                "wall_ns": 3635001
+              }
+            ],
+            "cpu_ns": {
+              "min": 2221090,
+              "median": 3633372,
+              "max": 3880333
+            },
+            "wall_ns": {
+              "min": 2220025,
+              "median": 3635001,
+              "max": 3879630
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 9514528,
+                "wall_ns": 9515041
+              },
+              {
+                "cpu_ns": 10288296,
+                "wall_ns": 10297556
+              },
+              {
+                "cpu_ns": 12700795,
+                "wall_ns": 12700195
+              },
+              {
+                "cpu_ns": 13163951,
+                "wall_ns": 13136408
+              },
+              {
+                "cpu_ns": 9793004,
+                "wall_ns": 9793052
+              }
+            ],
+            "cpu_ns": {
+              "min": 9514528,
+              "median": 10288296,
+              "max": 13163951
+            },
+            "wall_ns": {
+              "min": 9515041,
+              "median": 10297556,
+              "max": 13136408
+            }
+          }
+        },
+        "archived_adjacent": {
+          "order": [
+            0,
+            1,
+            2,
+            5,
+            3,
+            4,
+            6,
+            8,
+            7,
+            9,
+            10,
+            12,
+            13,
+            11,
+            14,
+            15,
+            16,
+            18,
+            17,
+            19,
+            20,
+            23,
+            21,
+            24,
+            22,
+            26,
+            25,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "best_positions_zero_based": [
+            12,
+            34
+          ],
+          "best_score_change_integer": "-965475624335460327796336748581381242880",
+          "bch_l1_integer": "61667413242897268939682798460237999710208",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2585563,
+                "wall_ns": 2585122
+              },
+              {
+                "cpu_ns": 2529564,
+                "wall_ns": 2529255
+              },
+              {
+                "cpu_ns": 2964938,
+                "wall_ns": 2965961
+              },
+              {
+                "cpu_ns": 2915486,
+                "wall_ns": 2916092
+              },
+              {
+                "cpu_ns": 4379319,
+                "wall_ns": 4378844
+              }
+            ],
+            "cpu_ns": {
+              "min": 2529564,
+              "median": 2915486,
+              "max": 4379319
+            },
+            "wall_ns": {
+              "min": 2529255,
+              "median": 2916092,
+              "max": 4378844
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 4609635,
+                "wall_ns": 4609986
+              },
+              {
+                "cpu_ns": 2942459,
+                "wall_ns": 2943082
+              },
+              {
+                "cpu_ns": 3205672,
+                "wall_ns": 3205444
+              },
+              {
+                "cpu_ns": 3757765,
+                "wall_ns": 3758389
+              },
+              {
+                "cpu_ns": 2569189,
+                "wall_ns": 2571011
+              }
+            ],
+            "cpu_ns": {
+              "min": 2569189,
+              "median": 3205672,
+              "max": 4609635
+            },
+            "wall_ns": {
+              "min": 2571011,
+              "median": 3205444,
+              "max": 4609986
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 10076859,
+                "wall_ns": 10076875
+              },
+              {
+                "cpu_ns": 8792074,
+                "wall_ns": 8792328
+              },
+              {
+                "cpu_ns": 8526614,
+                "wall_ns": 8526696
+              },
+              {
+                "cpu_ns": 14410499,
+                "wall_ns": 14409637
+              },
+              {
+                "cpu_ns": 10896175,
+                "wall_ns": 10897078
+              }
+            ],
+            "cpu_ns": {
+              "min": 8526614,
+              "median": 10076859,
+              "max": 14410499
+            },
+            "wall_ns": {
+              "min": 8526696,
+              "median": 10076875,
+              "max": 14409637
+            }
+          }
+        },
+        "seeded_permutation": {
+          "order": [
+            26,
+            16,
+            1,
+            12,
+            3,
+            31,
+            18,
+            22,
+            0,
+            6,
+            10,
+            24,
+            23,
+            7,
+            15,
+            30,
+            5,
+            29,
+            21,
+            25,
+            14,
+            13,
+            27,
+            20,
+            28,
+            4,
+            32,
+            17,
+            33,
+            9,
+            34,
+            19,
+            11,
+            2,
+            8
+          ],
+          "best_positions_zero_based": [
+            3,
+            33
+          ],
+          "best_score_change_integer": "-1574006514221222340464881177596088893440",
+          "bch_l1_integer": "65501979898388976119023421105702512164864",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2621065,
+                "wall_ns": 2619579
+              },
+              {
+                "cpu_ns": 4789534,
+                "wall_ns": 4789277
+              },
+              {
+                "cpu_ns": 3007557,
+                "wall_ns": 3006891
+              },
+              {
+                "cpu_ns": 2826329,
+                "wall_ns": 2825969
+              },
+              {
+                "cpu_ns": 2711114,
+                "wall_ns": 2710296
+              }
+            ],
+            "cpu_ns": {
+              "min": 2621065,
+              "median": 2826329,
+              "max": 4789534
+            },
+            "wall_ns": {
+              "min": 2619579,
+              "median": 2825969,
+              "max": 4789277
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2431674,
+                "wall_ns": 2430905
+              },
+              {
+                "cpu_ns": 2525170,
+                "wall_ns": 2524565
+              },
+              {
+                "cpu_ns": 3054539,
+                "wall_ns": 3054003
+              },
+              {
+                "cpu_ns": 3691049,
+                "wall_ns": 3691212
+              },
+              {
+                "cpu_ns": 2321120,
+                "wall_ns": 2321678
+              }
+            ],
+            "cpu_ns": {
+              "min": 2321120,
+              "median": 2525170,
+              "max": 3691049
+            },
+            "wall_ns": {
+              "min": 2321678,
+              "median": 2524565,
+              "max": 3691212
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 15279861,
+                "wall_ns": 15279181
+              },
+              {
+                "cpu_ns": 13169612,
+                "wall_ns": 13170525
+              },
+              {
+                "cpu_ns": 14096743,
+                "wall_ns": 14096696
+              },
+              {
+                "cpu_ns": 9484934,
+                "wall_ns": 9484375
+              },
+              {
+                "cpu_ns": 9954514,
+                "wall_ns": 9955718
+              }
+            ],
+            "cpu_ns": {
+              "min": 9484934,
+              "median": 13169612,
+              "max": 15279861
+            },
+            "wall_ns": {
+              "min": 9484375,
+              "median": 13170525,
+              "max": 15279181
+            }
+          }
+        }
+      },
+      "archived_direct_score_sweep_one_sample": {
+        "cpu_ns": 104458575,
+        "wall_ns": 104457393
+      }
+    },
+    {
+      "case": "H2S_s1.25",
+      "input_design_sha256": "a6980d8684d54596601cb21c2d91765f9ba91bf1995d937edaa76d9d3229b3ba",
+      "adjacent_design_sha256": "7badee26217711608655ea37f184979f77a65885afed97bc24ca7a932bd47f66",
+      "blocks": 35,
+      "pauli_words": 275,
+      "block_pairs_visited_per_build": 595,
+      "pauli_word_pairs_visited_per_build": 35104,
+      "nonzero_block_pairs": 532,
+      "cached_coefficients": 9464,
+      "cache_reachable_python_bytes": 1955220,
+      "generation": {
+        "reference": {
+          "samples": [
+            {
+              "cpu_ns": 26908314,
+              "wall_ns": 26907795
+            },
+            {
+              "cpu_ns": 24747925,
+              "wall_ns": 24747916
+            },
+            {
+              "cpu_ns": 25900688,
+              "wall_ns": 25900675
+            },
+            {
+              "cpu_ns": 30396366,
+              "wall_ns": 30396106
+            },
+            {
+              "cpu_ns": 30953068,
+              "wall_ns": 30952679
+            }
+          ],
+          "cpu_ns": {
+            "min": 24747925,
+            "median": 26908314,
+            "max": 30953068
+          },
+          "wall_ns": {
+            "min": 24747916,
+            "median": 26907795,
+            "max": 30952679
+          }
+        },
+        "packed": {
+          "samples": [
+            {
+              "cpu_ns": 14175154,
+              "wall_ns": 14176035
+            },
+            {
+              "cpu_ns": 22604549,
+              "wall_ns": 22604319
+            },
+            {
+              "cpu_ns": 17309428,
+              "wall_ns": 17309448
+            },
+            {
+              "cpu_ns": 15913018,
+              "wall_ns": 15913640
+            },
+            {
+              "cpu_ns": 19586678,
+              "wall_ns": 19586794
+            }
+          ],
+          "cpu_ns": {
+            "min": 14175154,
+            "median": 17309428,
+            "max": 22604549
+          },
+          "wall_ns": {
+            "min": 14176035,
+            "median": 17309448,
+            "max": 22604319
+          }
+        }
+      },
+      "orders": {
+        "class_lex": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "best_positions_zero_based": [
+            10,
+            21
+          ],
+          "best_score_change_integer": "-8724569092994497904868841616337949556736",
+          "bch_l1_integer": "414428644822804315551867725648188708210688",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 4158565,
+                "wall_ns": 4158502
+              },
+              {
+                "cpu_ns": 3010286,
+                "wall_ns": 3010874
+              },
+              {
+                "cpu_ns": 4904469,
+                "wall_ns": 4904695
+              },
+              {
+                "cpu_ns": 4274945,
+                "wall_ns": 4273390
+              },
+              {
+                "cpu_ns": 3039471,
+                "wall_ns": 3038903
+              }
+            ],
+            "cpu_ns": {
+              "min": 3010286,
+              "median": 4158565,
+              "max": 4904469
+            },
+            "wall_ns": {
+              "min": 3010874,
+              "median": 4158502,
+              "max": 4904695
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2856220,
+                "wall_ns": 2854112
+              },
+              {
+                "cpu_ns": 3549964,
+                "wall_ns": 3550432
+              },
+              {
+                "cpu_ns": 3576753,
+                "wall_ns": 3577797
+              },
+              {
+                "cpu_ns": 2835015,
+                "wall_ns": 2835166
+              },
+              {
+                "cpu_ns": 2739035,
+                "wall_ns": 2739953
+              }
+            ],
+            "cpu_ns": {
+              "min": 2739035,
+              "median": 2856220,
+              "max": 3576753
+            },
+            "wall_ns": {
+              "min": 2739953,
+              "median": 2854112,
+              "max": 3577797
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 10448786,
+                "wall_ns": 10447578
+              },
+              {
+                "cpu_ns": 14437843,
+                "wall_ns": 14437967
+              },
+              {
+                "cpu_ns": 17861199,
+                "wall_ns": 17860330
+              },
+              {
+                "cpu_ns": 13271378,
+                "wall_ns": 13272102
+              },
+              {
+                "cpu_ns": 9280909,
+                "wall_ns": 9280603
+              }
+            ],
+            "cpu_ns": {
+              "min": 9280909,
+              "median": 13271378,
+              "max": 17861199
+            },
+            "wall_ns": {
+              "min": 9280603,
+              "median": 13272102,
+              "max": 17860330
+            }
+          }
+        },
+        "archived_adjacent": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            12,
+            14,
+            15,
+            18,
+            17,
+            16,
+            19,
+            20,
+            21,
+            22,
+            25,
+            23,
+            26,
+            24,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "best_positions_zero_based": [
+            10,
+            21
+          ],
+          "best_score_change_integer": "-8414581434404964584220592711310541914112",
+          "bch_l1_integer": "413580045013988737849926051813514397550592",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2689180,
+                "wall_ns": 2687790
+              },
+              {
+                "cpu_ns": 4227743,
+                "wall_ns": 4228026
+              },
+              {
+                "cpu_ns": 2814607,
+                "wall_ns": 2815295
+              },
+              {
+                "cpu_ns": 2765263,
+                "wall_ns": 2765230
+              },
+              {
+                "cpu_ns": 3869703,
+                "wall_ns": 3870816
+              }
+            ],
+            "cpu_ns": {
+              "min": 2689180,
+              "median": 2814607,
+              "max": 4227743
+            },
+            "wall_ns": {
+              "min": 2687790,
+              "median": 2815295,
+              "max": 4228026
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 5151904,
+                "wall_ns": 5152343
+              },
+              {
+                "cpu_ns": 3124253,
+                "wall_ns": 3124011
+              },
+              {
+                "cpu_ns": 4336268,
+                "wall_ns": 4337985
+              },
+              {
+                "cpu_ns": 5228815,
+                "wall_ns": 5228760
+              },
+              {
+                "cpu_ns": 2954343,
+                "wall_ns": 2955048
+              }
+            ],
+            "cpu_ns": {
+              "min": 2954343,
+              "median": 4336268,
+              "max": 5228815
+            },
+            "wall_ns": {
+              "min": 2955048,
+              "median": 4337985,
+              "max": 5228760
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 14516703,
+                "wall_ns": 14516778
+              },
+              {
+                "cpu_ns": 13863133,
+                "wall_ns": 13863503
+              },
+              {
+                "cpu_ns": 16793712,
+                "wall_ns": 16794425
+              },
+              {
+                "cpu_ns": 13600355,
+                "wall_ns": 13600004
+              },
+              {
+                "cpu_ns": 10356534,
+                "wall_ns": 10357345
+              }
+            ],
+            "cpu_ns": {
+              "min": 10356534,
+              "median": 13863133,
+              "max": 16793712
+            },
+            "wall_ns": {
+              "min": 10357345,
+              "median": 13863503,
+              "max": 16794425
+            }
+          }
+        },
+        "seeded_permutation": {
+          "order": [
+            26,
+            16,
+            1,
+            12,
+            3,
+            31,
+            18,
+            22,
+            0,
+            6,
+            10,
+            24,
+            23,
+            7,
+            15,
+            30,
+            5,
+            29,
+            21,
+            25,
+            14,
+            13,
+            27,
+            20,
+            28,
+            4,
+            32,
+            17,
+            33,
+            9,
+            34,
+            19,
+            11,
+            2,
+            8
+          ],
+          "best_positions_zero_based": [
+            3,
+            33
+          ],
+          "best_score_change_integer": "-14819222969163560950901127479976459223040",
+          "bch_l1_integer": "420905449158484846118218400146872247552000",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 5511232,
+                "wall_ns": 5512978
+              },
+              {
+                "cpu_ns": 5652577,
+                "wall_ns": 5653687
+              },
+              {
+                "cpu_ns": 3036511,
+                "wall_ns": 3036456
+              },
+              {
+                "cpu_ns": 4445070,
+                "wall_ns": 4444817
+              },
+              {
+                "cpu_ns": 4071549,
+                "wall_ns": 4072114
+              }
+            ],
+            "cpu_ns": {
+              "min": 3036511,
+              "median": 4445070,
+              "max": 5652577
+            },
+            "wall_ns": {
+              "min": 3036456,
+              "median": 4444817,
+              "max": 5653687
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 2428436,
+                "wall_ns": 2428000
+              },
+              {
+                "cpu_ns": 3807343,
+                "wall_ns": 3806797
+              },
+              {
+                "cpu_ns": 2615794,
+                "wall_ns": 2615618
+              },
+              {
+                "cpu_ns": 5570968,
+                "wall_ns": 5572495
+              },
+              {
+                "cpu_ns": 3701146,
+                "wall_ns": 3701829
+              }
+            ],
+            "cpu_ns": {
+              "min": 2428436,
+              "median": 3701146,
+              "max": 5570968
+            },
+            "wall_ns": {
+              "min": 2428000,
+              "median": 3701829,
+              "max": 5572495
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 15212752,
+                "wall_ns": 15215261
+              },
+              {
+                "cpu_ns": 12500844,
+                "wall_ns": 12501625
+              },
+              {
+                "cpu_ns": 11299751,
+                "wall_ns": 11299818
+              },
+              {
+                "cpu_ns": 16654708,
+                "wall_ns": 16653282
+              },
+              {
+                "cpu_ns": 16179879,
+                "wall_ns": 16179533
+              }
+            ],
+            "cpu_ns": {
+              "min": 11299751,
+              "median": 15212752,
+              "max": 16654708
+            },
+            "wall_ns": {
+              "min": 11299818,
+              "median": 15215261,
+              "max": 16653282
+            }
+          }
+        }
+      },
+      "archived_direct_score_sweep_one_sample": {
+        "cpu_ns": 110076177,
+        "wall_ns": 110078716
+      }
+    },
+    {
+      "case": "HCN_s1.00",
+      "input_design_sha256": "f8454855001895823ec53dd8e88e551391ad47e6e55f75461bf3a912e7beed7e",
+      "adjacent_design_sha256": "01f26a7b35d6b0d765b70d0133994edefd0639cfb04724fc8aa8d500706b8cff",
+      "blocks": 63,
+      "pauli_words": 443,
+      "block_pairs_visited_per_build": 1953,
+      "pauli_word_pairs_visited_per_build": 94696,
+      "nonzero_block_pairs": 1784,
+      "cached_coefficients": 28008,
+      "cache_reachable_python_bytes": 4683196,
+      "generation": {
+        "reference": {
+          "samples": [
+            {
+              "cpu_ns": 75865036,
+              "wall_ns": 75864962
+            },
+            {
+              "cpu_ns": 69717539,
+              "wall_ns": 69727278
+            },
+            {
+              "cpu_ns": 64914748,
+              "wall_ns": 64914311
+            },
+            {
+              "cpu_ns": 71161751,
+              "wall_ns": 71161089
+            },
+            {
+              "cpu_ns": 75157012,
+              "wall_ns": 75158708
+            }
+          ],
+          "cpu_ns": {
+            "min": 64914748,
+            "median": 71161751,
+            "max": 75865036
+          },
+          "wall_ns": {
+            "min": 64914311,
+            "median": 71161089,
+            "max": 75864962
+          }
+        },
+        "packed": {
+          "samples": [
+            {
+              "cpu_ns": 32339305,
+              "wall_ns": 32346794
+            },
+            {
+              "cpu_ns": 42694275,
+              "wall_ns": 42695093
+            },
+            {
+              "cpu_ns": 37489064,
+              "wall_ns": 37489638
+            },
+            {
+              "cpu_ns": 50013529,
+              "wall_ns": 50015948
+            },
+            {
+              "cpu_ns": 40994798,
+              "wall_ns": 40994923
+            }
+          ],
+          "cpu_ns": {
+            "min": 32339305,
+            "median": 40994798,
+            "max": 50013529
+          },
+          "wall_ns": {
+            "min": 32346794,
+            "median": 40994923,
+            "max": 50015948
+          }
+        }
+      },
+      "orders": {
+        "class_lex": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "best_positions_zero_based": [
+            22,
+            38
+          ],
+          "best_score_change_integer": "-22931010333738091501257501961342859398144",
+          "bch_l1_integer": "10436827425770831196659464119147709896567808",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 9452027,
+                "wall_ns": 9452546
+              },
+              {
+                "cpu_ns": 8311794,
+                "wall_ns": 8312795
+              },
+              {
+                "cpu_ns": 12252799,
+                "wall_ns": 12253381
+              },
+              {
+                "cpu_ns": 13145478,
+                "wall_ns": 13145765
+              },
+              {
+                "cpu_ns": 8481841,
+                "wall_ns": 8482352
+              }
+            ],
+            "cpu_ns": {
+              "min": 8311794,
+              "median": 9452027,
+              "max": 13145478
+            },
+            "wall_ns": {
+              "min": 8312795,
+              "median": 9452546,
+              "max": 13145765
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 8751400,
+                "wall_ns": 8752915
+              },
+              {
+                "cpu_ns": 14390691,
+                "wall_ns": 14391301
+              },
+              {
+                "cpu_ns": 8121204,
+                "wall_ns": 8121807
+              },
+              {
+                "cpu_ns": 11652139,
+                "wall_ns": 11651108
+              },
+              {
+                "cpu_ns": 8108673,
+                "wall_ns": 8109378
+              }
+            ],
+            "cpu_ns": {
+              "min": 8108673,
+              "median": 8751400,
+              "max": 14390691
+            },
+            "wall_ns": {
+              "min": 8109378,
+              "median": 8752915,
+              "max": 14391301
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 34608924,
+                "wall_ns": 34609776
+              },
+              {
+                "cpu_ns": 43068831,
+                "wall_ns": 43068782
+              },
+              {
+                "cpu_ns": 42191907,
+                "wall_ns": 42192064
+              },
+              {
+                "cpu_ns": 44258813,
+                "wall_ns": 44259859
+              },
+              {
+                "cpu_ns": 40949040,
+                "wall_ns": 40949045
+              }
+            ],
+            "cpu_ns": {
+              "min": 34608924,
+              "median": 42191907,
+              "max": 44258813
+            },
+            "wall_ns": {
+              "min": 34609776,
+              "median": 42192064,
+              "max": 44259859
+            }
+          }
+        },
+        "archived_adjacent": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            8,
+            6,
+            10,
+            7,
+            9,
+            12,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            31,
+            30,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            39,
+            38,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            53,
+            55,
+            52,
+            56,
+            54,
+            57,
+            60,
+            61,
+            58,
+            59,
+            62
+          ],
+          "best_positions_zero_based": [
+            22,
+            39
+          ],
+          "best_score_change_integer": "-21802342558975778787787958029384898525184",
+          "bch_l1_integer": "10417800463251398130876259209713197054815232",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 8803715,
+                "wall_ns": 8805252
+              },
+              {
+                "cpu_ns": 14291471,
+                "wall_ns": 14292994
+              },
+              {
+                "cpu_ns": 8295310,
+                "wall_ns": 8297151
+              },
+              {
+                "cpu_ns": 10047099,
+                "wall_ns": 10049441
+              },
+              {
+                "cpu_ns": 8350970,
+                "wall_ns": 8352226
+              }
+            ],
+            "cpu_ns": {
+              "min": 8295310,
+              "median": 8803715,
+              "max": 14291471
+            },
+            "wall_ns": {
+              "min": 8297151,
+              "median": 8805252,
+              "max": 14292994
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 8562423,
+                "wall_ns": 8562829
+              },
+              {
+                "cpu_ns": 14756283,
+                "wall_ns": 15387505
+              },
+              {
+                "cpu_ns": 15186318,
+                "wall_ns": 15186590
+              },
+              {
+                "cpu_ns": 7935930,
+                "wall_ns": 7937722
+              },
+              {
+                "cpu_ns": 8093275,
+                "wall_ns": 8092963
+              }
+            ],
+            "cpu_ns": {
+              "min": 7935930,
+              "median": 8562423,
+              "max": 15186318
+            },
+            "wall_ns": {
+              "min": 7937722,
+              "median": 8562829,
+              "max": 15387505
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 41500538,
+                "wall_ns": 41501148
+              },
+              {
+                "cpu_ns": 44656665,
+                "wall_ns": 44658008
+              },
+              {
+                "cpu_ns": 49138660,
+                "wall_ns": 49139316
+              },
+              {
+                "cpu_ns": 52249384,
+                "wall_ns": 52251407
+              },
+              {
+                "cpu_ns": 46620053,
+                "wall_ns": 46619627
+              }
+            ],
+            "cpu_ns": {
+              "min": 41500538,
+              "median": 46620053,
+              "max": 52249384
+            },
+            "wall_ns": {
+              "min": 41501148,
+              "median": 46619627,
+              "max": 52251407
+            }
+          }
+        },
+        "seeded_permutation": {
+          "order": [
+            31,
+            49,
+            3,
+            22,
+            7,
+            29,
+            15,
+            20,
+            4,
+            12,
+            32,
+            52,
+            13,
+            42,
+            6,
+            38,
+            10,
+            41,
+            48,
+            30,
+            21,
+            45,
+            50,
+            26,
+            18,
+            0,
+            36,
+            1,
+            14,
+            16,
+            24,
+            37,
+            60,
+            25,
+            51,
+            33,
+            46,
+            39,
+            62,
+            35,
+            58,
+            55,
+            47,
+            9,
+            43,
+            44,
+            28,
+            27,
+            53,
+            40,
+            54,
+            61,
+            23,
+            34,
+            5,
+            59,
+            17,
+            19,
+            11,
+            57,
+            2,
+            8,
+            56
+          ],
+          "best_positions_zero_based": [
+            16,
+            52
+          ],
+          "best_score_change_integer": "-441403842908756246207454039469116085939200",
+          "bch_l1_integer": "12413173797415794795048573024956739383421952",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 12012316,
+                "wall_ns": 12014647
+              },
+              {
+                "cpu_ns": 9611939,
+                "wall_ns": 9612336
+              },
+              {
+                "cpu_ns": 16821602,
+                "wall_ns": 16823982
+              },
+              {
+                "cpu_ns": 9471674,
+                "wall_ns": 9473816
+              },
+              {
+                "cpu_ns": 10619958,
+                "wall_ns": 10622059
+              }
+            ],
+            "cpu_ns": {
+              "min": 9471674,
+              "median": 10619958,
+              "max": 16821602
+            },
+            "wall_ns": {
+              "min": 9473816,
+              "median": 10622059,
+              "max": 16823982
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 7146221,
+                "wall_ns": 7146688
+              },
+              {
+                "cpu_ns": 7481153,
+                "wall_ns": 7481487
+              },
+              {
+                "cpu_ns": 10570604,
+                "wall_ns": 10581193
+              },
+              {
+                "cpu_ns": 7713690,
+                "wall_ns": 7714141
+              },
+              {
+                "cpu_ns": 10388805,
+                "wall_ns": 10390732
+              }
+            ],
+            "cpu_ns": {
+              "min": 7146221,
+              "median": 7713690,
+              "max": 10570604
+            },
+            "wall_ns": {
+              "min": 7146688,
+              "median": 7714141,
+              "max": 10581193
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 43316796,
+                "wall_ns": 43317436
+              },
+              {
+                "cpu_ns": 43803477,
+                "wall_ns": 43802905
+              },
+              {
+                "cpu_ns": 50039801,
+                "wall_ns": 50039148
+              },
+              {
+                "cpu_ns": 46294785,
+                "wall_ns": 46304232
+              },
+              {
+                "cpu_ns": 51184341,
+                "wall_ns": 51185782
+              }
+            ],
+            "cpu_ns": {
+              "min": 43316796,
+              "median": 46294785,
+              "max": 51184341
+            },
+            "wall_ns": {
+              "min": 43317436,
+              "median": 46304232,
+              "max": 51185782
+            }
+          }
+        }
+      },
+      "archived_direct_score_sweep_one_sample": {
+        "cpu_ns": 589892128,
+        "wall_ns": 589893129
+      }
+    },
+    {
+      "case": "HCN_s1.25",
+      "input_design_sha256": "a5dd304afca9321ca5ca13b455952536fc4442c64a418d5cb6e038ab36cacdcb",
+      "adjacent_design_sha256": "b5ab1c230c20df6125a0efc11ab6cee6154ab0314d165689639a0219f5c47122",
+      "blocks": 63,
+      "pauli_words": 443,
+      "block_pairs_visited_per_build": 1953,
+      "pauli_word_pairs_visited_per_build": 94696,
+      "nonzero_block_pairs": 1784,
+      "cached_coefficients": 28008,
+      "cache_reachable_python_bytes": 4680412,
+      "generation": {
+        "reference": {
+          "samples": [
+            {
+              "cpu_ns": 63731273,
+              "wall_ns": 63731229
+            },
+            {
+              "cpu_ns": 60148259,
+              "wall_ns": 60148342
+            },
+            {
+              "cpu_ns": 59598403,
+              "wall_ns": 59599032
+            },
+            {
+              "cpu_ns": 63745040,
+              "wall_ns": 63745390
+            },
+            {
+              "cpu_ns": 82652443,
+              "wall_ns": 82652312
+            }
+          ],
+          "cpu_ns": {
+            "min": 59598403,
+            "median": 63731273,
+            "max": 82652443
+          },
+          "wall_ns": {
+            "min": 59599032,
+            "median": 63731229,
+            "max": 82652312
+          }
+        },
+        "packed": {
+          "samples": [
+            {
+              "cpu_ns": 34018452,
+              "wall_ns": 34017636
+            },
+            {
+              "cpu_ns": 36628990,
+              "wall_ns": 36637981
+            },
+            {
+              "cpu_ns": 32231297,
+              "wall_ns": 32230869
+            },
+            {
+              "cpu_ns": 47558086,
+              "wall_ns": 47558153
+            },
+            {
+              "cpu_ns": 34272203,
+              "wall_ns": 34271924
+            }
+          ],
+          "cpu_ns": {
+            "min": 32231297,
+            "median": 34272203,
+            "max": 47558086
+          },
+          "wall_ns": {
+            "min": 32230869,
+            "median": 34271924,
+            "max": 47558153
+          }
+        }
+      },
+      "orders": {
+        "class_lex": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "best_positions_zero_based": [
+            18,
+            47
+          ],
+          "best_score_change_integer": "-2592441257845083766908074352674590734336",
+          "bch_l1_integer": "2124405202206457251763479210714771086659584",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 12516794,
+                "wall_ns": 12517460
+              },
+              {
+                "cpu_ns": 9503491,
+                "wall_ns": 9504372
+              },
+              {
+                "cpu_ns": 7774194,
+                "wall_ns": 7775257
+              },
+              {
+                "cpu_ns": 16686875,
+                "wall_ns": 16687354
+              },
+              {
+                "cpu_ns": 11081891,
+                "wall_ns": 11083128
+              }
+            ],
+            "cpu_ns": {
+              "min": 7774194,
+              "median": 11081891,
+              "max": 16686875
+            },
+            "wall_ns": {
+              "min": 7775257,
+              "median": 11083128,
+              "max": 16687354
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 9286401,
+                "wall_ns": 9286747
+              },
+              {
+                "cpu_ns": 12415256,
+                "wall_ns": 12416329
+              },
+              {
+                "cpu_ns": 7430005,
+                "wall_ns": 7429261
+              },
+              {
+                "cpu_ns": 7949462,
+                "wall_ns": 7949927
+              },
+              {
+                "cpu_ns": 12159278,
+                "wall_ns": 12159659
+              }
+            ],
+            "cpu_ns": {
+              "min": 7430005,
+              "median": 9286401,
+              "max": 12415256
+            },
+            "wall_ns": {
+              "min": 7429261,
+              "median": 9286747,
+              "max": 12416329
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 39814444,
+                "wall_ns": 39815036
+              },
+              {
+                "cpu_ns": 35571575,
+                "wall_ns": 35571965
+              },
+              {
+                "cpu_ns": 42910268,
+                "wall_ns": 42910195
+              },
+              {
+                "cpu_ns": 44258630,
+                "wall_ns": 44257233
+              },
+              {
+                "cpu_ns": 38268168,
+                "wall_ns": 38268425
+              }
+            ],
+            "cpu_ns": {
+              "min": 35571575,
+              "median": 39814444,
+              "max": 44258630
+            },
+            "wall_ns": {
+              "min": 35571965,
+              "median": 39815036,
+              "max": 44257233
+            }
+          }
+        },
+        "archived_adjacent": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            8,
+            6,
+            10,
+            7,
+            12,
+            9,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            26,
+            29,
+            31,
+            28,
+            30,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            39,
+            38,
+            40,
+            41,
+            42,
+            43,
+            44,
+            46,
+            45,
+            47,
+            48,
+            49,
+            50,
+            52,
+            51,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "best_positions_zero_based": [
+            18,
+            47
+          ],
+          "best_score_change_integer": "-2592441257845083766908074352674590734336",
+          "bch_l1_integer": "2119133417306168832801294277544666073569280",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 7672308,
+                "wall_ns": 7672741
+              },
+              {
+                "cpu_ns": 9449177,
+                "wall_ns": 9450243
+              },
+              {
+                "cpu_ns": 9240914,
+                "wall_ns": 9241438
+              },
+              {
+                "cpu_ns": 9961060,
+                "wall_ns": 9962411
+              },
+              {
+                "cpu_ns": 12387525,
+                "wall_ns": 12388877
+              }
+            ],
+            "cpu_ns": {
+              "min": 7672308,
+              "median": 9449177,
+              "max": 12387525
+            },
+            "wall_ns": {
+              "min": 7672741,
+              "median": 9450243,
+              "max": 12388877
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 11101790,
+                "wall_ns": 11117954
+              },
+              {
+                "cpu_ns": 14387051,
+                "wall_ns": 14386876
+              },
+              {
+                "cpu_ns": 7165997,
+                "wall_ns": 7166770
+              },
+              {
+                "cpu_ns": 8047837,
+                "wall_ns": 8048413
+              },
+              {
+                "cpu_ns": 8205049,
+                "wall_ns": 8205926
+              }
+            ],
+            "cpu_ns": {
+              "min": 7165997,
+              "median": 8205049,
+              "max": 14387051
+            },
+            "wall_ns": {
+              "min": 7166770,
+              "median": 8205926,
+              "max": 14386876
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 35456119,
+                "wall_ns": 35456158
+              },
+              {
+                "cpu_ns": 43217722,
+                "wall_ns": 43218202
+              },
+              {
+                "cpu_ns": 47964619,
+                "wall_ns": 47964963
+              },
+              {
+                "cpu_ns": 40124818,
+                "wall_ns": 40124892
+              },
+              {
+                "cpu_ns": 44287637,
+                "wall_ns": 44287275
+              }
+            ],
+            "cpu_ns": {
+              "min": 35456119,
+              "median": 43217722,
+              "max": 47964619
+            },
+            "wall_ns": {
+              "min": 35456158,
+              "median": 43218202,
+              "max": 47964963
+            }
+          }
+        },
+        "seeded_permutation": {
+          "order": [
+            31,
+            49,
+            3,
+            22,
+            7,
+            29,
+            15,
+            20,
+            4,
+            12,
+            32,
+            52,
+            13,
+            42,
+            6,
+            38,
+            10,
+            41,
+            48,
+            30,
+            21,
+            45,
+            50,
+            26,
+            18,
+            0,
+            36,
+            1,
+            14,
+            16,
+            24,
+            37,
+            60,
+            25,
+            51,
+            33,
+            46,
+            39,
+            62,
+            35,
+            58,
+            55,
+            47,
+            9,
+            43,
+            44,
+            28,
+            27,
+            53,
+            40,
+            54,
+            61,
+            23,
+            34,
+            5,
+            59,
+            17,
+            19,
+            11,
+            57,
+            2,
+            8,
+            56
+          ],
+          "best_positions_zero_based": [
+            21,
+            61
+          ],
+          "best_score_change_integer": "-177180359990165012404580441745622183261184",
+          "bch_l1_integer": "2942538696528437621244125046789589178629120",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 11341708,
+                "wall_ns": 11342483
+              },
+              {
+                "cpu_ns": 9282653,
+                "wall_ns": 9282905
+              },
+              {
+                "cpu_ns": 9631576,
+                "wall_ns": 9633373
+              },
+              {
+                "cpu_ns": 9791083,
+                "wall_ns": 9791563
+              },
+              {
+                "cpu_ns": 16470274,
+                "wall_ns": 16472166
+              }
+            ],
+            "cpu_ns": {
+              "min": 9282653,
+              "median": 9791083,
+              "max": 16470274
+            },
+            "wall_ns": {
+              "min": 9282905,
+              "median": 9791563,
+              "max": 16472166
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 8536696,
+                "wall_ns": 8537578
+              },
+              {
+                "cpu_ns": 9098945,
+                "wall_ns": 9100033
+              },
+              {
+                "cpu_ns": 7273169,
+                "wall_ns": 7274543
+              },
+              {
+                "cpu_ns": 9659454,
+                "wall_ns": 9659117
+              },
+              {
+                "cpu_ns": 9034735,
+                "wall_ns": 9035838
+              }
+            ],
+            "cpu_ns": {
+              "min": 7273169,
+              "median": 9034735,
+              "max": 9659454
+            },
+            "wall_ns": {
+              "min": 7274543,
+              "median": 9035838,
+              "max": 9659117
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 54730727,
+                "wall_ns": 54731942
+              },
+              {
+                "cpu_ns": 47176421,
+                "wall_ns": 47176521
+              },
+              {
+                "cpu_ns": 50651673,
+                "wall_ns": 50652504
+              },
+              {
+                "cpu_ns": 65308875,
+                "wall_ns": 65310006
+              },
+              {
+                "cpu_ns": 55018763,
+                "wall_ns": 55018439
+              }
+            ],
+            "cpu_ns": {
+              "min": 47176421,
+              "median": 54730727,
+              "max": 65308875
+            },
+            "wall_ns": {
+              "min": 47176521,
+              "median": 54731942,
+              "max": 65310006
+            }
+          }
+        }
+      },
+      "archived_direct_score_sweep_one_sample": {
+        "cpu_ns": 650823737,
+        "wall_ns": 650830522
+      }
+    },
+    {
+      "case": "SiH4_s1.00",
+      "input_design_sha256": "14781378994e047a34f6cefedfb32bb89ed325b94a412abf7153570acba70c74",
+      "adjacent_design_sha256": "d9105a67d135aa3a9b143c83257ae40c5e70dd110ac80e51b4a1e8c19236bf16",
+      "blocks": 127,
+      "pauli_words": 839,
+      "block_pairs_visited_per_build": 8001,
+      "pauli_word_pairs_visited_per_build": 346504,
+      "nonzero_block_pairs": 7242,
+      "cached_coefficients": 106288,
+      "cache_reachable_python_bytes": 14449244,
+      "generation": {
+        "reference": {
+          "samples": [
+            {
+              "cpu_ns": 296943795,
+              "wall_ns": 296943133
+            },
+            {
+              "cpu_ns": 348859908,
+              "wall_ns": 348867990
+            },
+            {
+              "cpu_ns": 293130995,
+              "wall_ns": 293131540
+            },
+            {
+              "cpu_ns": 288587020,
+              "wall_ns": 288584932
+            },
+            {
+              "cpu_ns": 285110311,
+              "wall_ns": 285110113
+            }
+          ],
+          "cpu_ns": {
+            "min": 285110311,
+            "median": 293130995,
+            "max": 348859908
+          },
+          "wall_ns": {
+            "min": 285110113,
+            "median": 293131540,
+            "max": 348867990
+          }
+        },
+        "packed": {
+          "samples": [
+            {
+              "cpu_ns": 160607862,
+              "wall_ns": 160589570
+            },
+            {
+              "cpu_ns": 191347505,
+              "wall_ns": 191348131
+            },
+            {
+              "cpu_ns": 169786367,
+              "wall_ns": 169786359
+            },
+            {
+              "cpu_ns": 156229095,
+              "wall_ns": 156372620
+            },
+            {
+              "cpu_ns": 143160193,
+              "wall_ns": 143160971
+            }
+          ],
+          "cpu_ns": {
+            "min": 143160193,
+            "median": 160607862,
+            "max": 191347505
+          },
+          "wall_ns": {
+            "min": 143160971,
+            "median": 160589570,
+            "max": 191348131
+          }
+        }
+      },
+      "orders": {
+        "class_lex": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126
+          ],
+          "best_positions_zero_based": [
+            29,
+            114
+          ],
+          "best_score_change_integer": "-14103145030652716586300785820947760315392",
+          "bch_l1_integer": "1076376469468405457363089729318271557148672",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 42214266,
+                "wall_ns": 42214103
+              },
+              {
+                "cpu_ns": 54501238,
+                "wall_ns": 54503691
+              },
+              {
+                "cpu_ns": 41824255,
+                "wall_ns": 41835559
+              },
+              {
+                "cpu_ns": 43599777,
+                "wall_ns": 43600135
+              },
+              {
+                "cpu_ns": 56026412,
+                "wall_ns": 56026827
+              }
+            ],
+            "cpu_ns": {
+              "min": 41824255,
+              "median": 43599777,
+              "max": 56026412
+            },
+            "wall_ns": {
+              "min": 41835559,
+              "median": 43600135,
+              "max": 56026827
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 42647377,
+                "wall_ns": 42646988
+              },
+              {
+                "cpu_ns": 40858490,
+                "wall_ns": 40860023
+              },
+              {
+                "cpu_ns": 36514785,
+                "wall_ns": 36516626
+              },
+              {
+                "cpu_ns": 39451574,
+                "wall_ns": 39451979
+              },
+              {
+                "cpu_ns": 37839083,
+                "wall_ns": 37839288
+              }
+            ],
+            "cpu_ns": {
+              "min": 36514785,
+              "median": 39451574,
+              "max": 42647377
+            },
+            "wall_ns": {
+              "min": 36516626,
+              "median": 39451979,
+              "max": 42646988
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 248167597,
+                "wall_ns": 248176106
+              },
+              {
+                "cpu_ns": 211033236,
+                "wall_ns": 211035325
+              },
+              {
+                "cpu_ns": 247250058,
+                "wall_ns": 247251158
+              },
+              {
+                "cpu_ns": 261032839,
+                "wall_ns": 261033772
+              },
+              {
+                "cpu_ns": 237128608,
+                "wall_ns": 237129456
+              }
+            ],
+            "cpu_ns": {
+              "min": 211033236,
+              "median": 247250058,
+              "max": 261032839
+            },
+            "wall_ns": {
+              "min": 211035325,
+              "median": 247251158,
+              "max": 261033772
+            }
+          }
+        },
+        "archived_adjacent": {
+          "order": [
+            1,
+            2,
+            3,
+            5,
+            0,
+            4,
+            8,
+            6,
+            7,
+            9,
+            11,
+            12,
+            10,
+            13,
+            14,
+            15,
+            18,
+            19,
+            20,
+            16,
+            21,
+            17,
+            22,
+            23,
+            24,
+            25,
+            26,
+            29,
+            28,
+            30,
+            27,
+            33,
+            34,
+            35,
+            32,
+            36,
+            31,
+            38,
+            39,
+            37,
+            40,
+            42,
+            41,
+            43,
+            44,
+            45,
+            47,
+            46,
+            49,
+            48,
+            50,
+            52,
+            51,
+            53,
+            55,
+            54,
+            57,
+            56,
+            58,
+            59,
+            60,
+            61,
+            62,
+            64,
+            63,
+            65,
+            66,
+            68,
+            67,
+            69,
+            71,
+            72,
+            70,
+            74,
+            73,
+            75,
+            77,
+            76,
+            78,
+            79,
+            80,
+            83,
+            81,
+            82,
+            85,
+            84,
+            88,
+            87,
+            86,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            97,
+            95,
+            96,
+            98,
+            99,
+            100,
+            101,
+            102,
+            104,
+            105,
+            106,
+            103,
+            107,
+            110,
+            109,
+            111,
+            108,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            120,
+            121,
+            123,
+            119,
+            122,
+            126,
+            124,
+            125
+          ],
+          "best_positions_zero_based": [
+            51,
+            114
+          ],
+          "best_score_change_integer": "-11247100942837323871393259502870290504704",
+          "bch_l1_integer": "1063299458889716084918537773095897607778304",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 41568586,
+                "wall_ns": 41570033
+              },
+              {
+                "cpu_ns": 60887417,
+                "wall_ns": 60888436
+              },
+              {
+                "cpu_ns": 38791836,
+                "wall_ns": 38792156
+              },
+              {
+                "cpu_ns": 47552093,
+                "wall_ns": 47554014
+              },
+              {
+                "cpu_ns": 41160033,
+                "wall_ns": 41161451
+              }
+            ],
+            "cpu_ns": {
+              "min": 38791836,
+              "median": 41568586,
+              "max": 60887417
+            },
+            "wall_ns": {
+              "min": 38792156,
+              "median": 41570033,
+              "max": 60888436
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 45774931,
+                "wall_ns": 45776103
+              },
+              {
+                "cpu_ns": 43102892,
+                "wall_ns": 43104629
+              },
+              {
+                "cpu_ns": 34856206,
+                "wall_ns": 34856700
+              },
+              {
+                "cpu_ns": 39376778,
+                "wall_ns": 39376987
+              },
+              {
+                "cpu_ns": 44105719,
+                "wall_ns": 44106041
+              }
+            ],
+            "cpu_ns": {
+              "min": 34856206,
+              "median": 43102892,
+              "max": 45774931
+            },
+            "wall_ns": {
+              "min": 34856700,
+              "median": 43104629,
+              "max": 45776103
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 279201350,
+                "wall_ns": 279209651
+              },
+              {
+                "cpu_ns": 251347115,
+                "wall_ns": 251346925
+              },
+              {
+                "cpu_ns": 285609264,
+                "wall_ns": 285616164
+              },
+              {
+                "cpu_ns": 243664093,
+                "wall_ns": 243672816
+              },
+              {
+                "cpu_ns": 229236546,
+                "wall_ns": 229236546
+              }
+            ],
+            "cpu_ns": {
+              "min": 229236546,
+              "median": 251347115,
+              "max": 285609264
+            },
+            "wall_ns": {
+              "min": 229236546,
+              "median": 251346925,
+              "max": 285616164
+            }
+          }
+        },
+        "seeded_permutation": {
+          "order": [
+            58,
+            106,
+            30,
+            90,
+            12,
+            44,
+            103,
+            65,
+            76,
+            100,
+            72,
+            48,
+            77,
+            98,
+            60,
+            28,
+            47,
+            27,
+            3,
+            18,
+            40,
+            107,
+            9,
+            6,
+            70,
+            97,
+            93,
+            62,
+            78,
+            17,
+            74,
+            45,
+            83,
+            13,
+            75,
+            104,
+            43,
+            118,
+            61,
+            24,
+            51,
+            115,
+            79,
+            102,
+            25,
+            64,
+            117,
+            85,
+            89,
+            124,
+            7,
+            26,
+            31,
+            1,
+            52,
+            63,
+            105,
+            2,
+            86,
+            101,
+            29,
+            110,
+            49,
+            36,
+            80,
+            20,
+            41,
+            126,
+            111,
+            14,
+            23,
+            55,
+            15,
+            8,
+            53,
+            33,
+            42,
+            35,
+            32,
+            84,
+            37,
+            38,
+            21,
+            96,
+            73,
+            0,
+            57,
+            91,
+            59,
+            66,
+            92,
+            4,
+            50,
+            82,
+            116,
+            67,
+            113,
+            99,
+            120,
+            71,
+            122,
+            119,
+            109,
+            95,
+            19,
+            87,
+            94,
+            88,
+            56,
+            54,
+            68,
+            81,
+            11,
+            108,
+            125,
+            46,
+            123,
+            69,
+            10,
+            121,
+            34,
+            39,
+            22,
+            114,
+            5,
+            16,
+            112
+          ],
+          "best_positions_zero_based": [
+            18,
+            125
+          ],
+          "best_score_change_integer": "-21349673488095190386325163443092995950080",
+          "bch_l1_integer": "1084766299894772961612498607653905653884416",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 61194758,
+                "wall_ns": 61196555
+              },
+              {
+                "cpu_ns": 71985004,
+                "wall_ns": 71987933
+              },
+              {
+                "cpu_ns": 53492789,
+                "wall_ns": 53492610
+              },
+              {
+                "cpu_ns": 53283579,
+                "wall_ns": 53285394
+              },
+              {
+                "cpu_ns": 54274195,
+                "wall_ns": 54275664
+              }
+            ],
+            "cpu_ns": {
+              "min": 53283579,
+              "median": 54274195,
+              "max": 71985004
+            },
+            "wall_ns": {
+              "min": 53285394,
+              "median": 54275664,
+              "max": 71987933
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 45579613,
+                "wall_ns": 45580483
+              },
+              {
+                "cpu_ns": 38021069,
+                "wall_ns": 38022662
+              },
+              {
+                "cpu_ns": 46912337,
+                "wall_ns": 46913248
+              },
+              {
+                "cpu_ns": 37434526,
+                "wall_ns": 37435851
+              },
+              {
+                "cpu_ns": 39044622,
+                "wall_ns": 39044260
+              }
+            ],
+            "cpu_ns": {
+              "min": 37434526,
+              "median": 39044622,
+              "max": 46912337
+            },
+            "wall_ns": {
+              "min": 37435851,
+              "median": 39044260,
+              "max": 46913248
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 295775052,
+                "wall_ns": 295785804
+              },
+              {
+                "cpu_ns": 287174968,
+                "wall_ns": 287175219
+              },
+              {
+                "cpu_ns": 275677852,
+                "wall_ns": 275677805
+              },
+              {
+                "cpu_ns": 264194967,
+                "wall_ns": 264203712
+              },
+              {
+                "cpu_ns": 279964385,
+                "wall_ns": 279972219
+              }
+            ],
+            "cpu_ns": {
+              "min": 264194967,
+              "median": 279964385,
+              "max": 295775052
+            },
+            "wall_ns": {
+              "min": 264203712,
+              "median": 279972219,
+              "max": 295785804
+            }
+          }
+        }
+      },
+      "archived_direct_score_sweep_one_sample": {
+        "cpu_ns": 6043802635,
+        "wall_ns": 6043808887
+      }
+    },
+    {
+      "case": "SiH4_s1.25",
+      "input_design_sha256": "85b2657a087b5c5993e71472e95ae7f08ce8c4a3da7da17b8f132b1ae265139c",
+      "adjacent_design_sha256": "a38775d51863830e67321a025dda6e05ef02a02d6e9b8c948613729345878c22",
+      "blocks": 127,
+      "pauli_words": 827,
+      "block_pairs_visited_per_build": 8001,
+      "pauli_word_pairs_visited_per_build": 336920,
+      "nonzero_block_pairs": 7286,
+      "cached_coefficients": 104640,
+      "cache_reachable_python_bytes": 14577564,
+      "generation": {
+        "reference": {
+          "samples": [
+            {
+              "cpu_ns": 280454526,
+              "wall_ns": 280453990
+            },
+            {
+              "cpu_ns": 260313810,
+              "wall_ns": 260324228
+            },
+            {
+              "cpu_ns": 284566885,
+              "wall_ns": 284574451
+            },
+            {
+              "cpu_ns": 302067228,
+              "wall_ns": 302065577
+            },
+            {
+              "cpu_ns": 274307118,
+              "wall_ns": 274306527
+            }
+          ],
+          "cpu_ns": {
+            "min": 260313810,
+            "median": 280454526,
+            "max": 302067228
+          },
+          "wall_ns": {
+            "min": 260324228,
+            "median": 280453990,
+            "max": 302065577
+          }
+        },
+        "packed": {
+          "samples": [
+            {
+              "cpu_ns": 154986846,
+              "wall_ns": 154986925
+            },
+            {
+              "cpu_ns": 157506583,
+              "wall_ns": 157505910
+            },
+            {
+              "cpu_ns": 148298577,
+              "wall_ns": 148297777
+            },
+            {
+              "cpu_ns": 154548261,
+              "wall_ns": 154549047
+            },
+            {
+              "cpu_ns": 135010371,
+              "wall_ns": 135010159
+            }
+          ],
+          "cpu_ns": {
+            "min": 135010371,
+            "median": 154548261,
+            "max": 157506583
+          },
+          "wall_ns": {
+            "min": 135010159,
+            "median": 154549047,
+            "max": 157505910
+          }
+        }
+      },
+      "orders": {
+        "class_lex": {
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126
+          ],
+          "best_positions_zero_based": [
+            0,
+            29
+          ],
+          "best_score_change_integer": "-63309291303097345349623894899317072679215104",
+          "bch_l1_integer": "1499570388783525291277260078765626246055297024",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 35022992,
+                "wall_ns": 35023529
+              },
+              {
+                "cpu_ns": 57946126,
+                "wall_ns": 57946390
+              },
+              {
+                "cpu_ns": 47071745,
+                "wall_ns": 47072134
+              },
+              {
+                "cpu_ns": 40779140,
+                "wall_ns": 40780693
+              },
+              {
+                "cpu_ns": 44029841,
+                "wall_ns": 44030132
+              }
+            ],
+            "cpu_ns": {
+              "min": 35022992,
+              "median": 44029841,
+              "max": 57946126
+            },
+            "wall_ns": {
+              "min": 35023529,
+              "median": 44030132,
+              "max": 57946390
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 38114717,
+                "wall_ns": 38115307
+              },
+              {
+                "cpu_ns": 42676874,
+                "wall_ns": 42677643
+              },
+              {
+                "cpu_ns": 47286169,
+                "wall_ns": 47286570
+              },
+              {
+                "cpu_ns": 54472110,
+                "wall_ns": 54473316
+              },
+              {
+                "cpu_ns": 34287352,
+                "wall_ns": 34287636
+              }
+            ],
+            "cpu_ns": {
+              "min": 34287352,
+              "median": 42676874,
+              "max": 54472110
+            },
+            "wall_ns": {
+              "min": 34287636,
+              "median": 42677643,
+              "max": 54473316
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 224654887,
+                "wall_ns": 224663098
+              },
+              {
+                "cpu_ns": 244101026,
+                "wall_ns": 244100943
+              },
+              {
+                "cpu_ns": 227240905,
+                "wall_ns": 227257885
+              },
+              {
+                "cpu_ns": 228895444,
+                "wall_ns": 228894622
+              },
+              {
+                "cpu_ns": 214616676,
+                "wall_ns": 214615327
+              }
+            ],
+            "cpu_ns": {
+              "min": 214616676,
+              "median": 227240905,
+              "max": 244101026
+            },
+            "wall_ns": {
+              "min": 214615327,
+              "median": 227257885,
+              "max": 244100943
+            }
+          }
+        },
+        "archived_adjacent": {
+          "order": [
+            1,
+            2,
+            0,
+            5,
+            6,
+            3,
+            4,
+            8,
+            10,
+            7,
+            9,
+            11,
+            12,
+            15,
+            13,
+            16,
+            18,
+            19,
+            14,
+            17,
+            21,
+            20,
+            22,
+            23,
+            26,
+            24,
+            27,
+            25,
+            29,
+            28,
+            30,
+            31,
+            32,
+            35,
+            33,
+            34,
+            36,
+            37,
+            39,
+            38,
+            40,
+            41,
+            42,
+            44,
+            45,
+            43,
+            48,
+            46,
+            49,
+            47,
+            51,
+            53,
+            50,
+            55,
+            52,
+            54,
+            57,
+            58,
+            56,
+            59,
+            62,
+            61,
+            63,
+            60,
+            65,
+            64,
+            66,
+            67,
+            68,
+            70,
+            71,
+            69,
+            72,
+            73,
+            74,
+            75,
+            76,
+            79,
+            77,
+            78,
+            81,
+            82,
+            80,
+            85,
+            83,
+            84,
+            86,
+            88,
+            89,
+            87,
+            90,
+            93,
+            92,
+            91,
+            94,
+            95,
+            97,
+            98,
+            96,
+            99,
+            101,
+            102,
+            103,
+            100,
+            104,
+            105,
+            106,
+            107,
+            110,
+            108,
+            109,
+            112,
+            113,
+            111,
+            116,
+            114,
+            115,
+            119,
+            118,
+            117,
+            120,
+            121,
+            122,
+            123,
+            124,
+            126,
+            125
+          ],
+          "best_positions_zero_based": [
+            2,
+            28
+          ],
+          "best_score_change_integer": "-46555217005740392862544824930972138001862656",
+          "bch_l1_integer": "1467362704181137589618109964241349039208726528",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 50177597,
+                "wall_ns": 50178799
+              },
+              {
+                "cpu_ns": 48064121,
+                "wall_ns": 48065399
+              },
+              {
+                "cpu_ns": 44186861,
+                "wall_ns": 44188426
+              },
+              {
+                "cpu_ns": 43492445,
+                "wall_ns": 43493013
+              },
+              {
+                "cpu_ns": 53067329,
+                "wall_ns": 53074005
+              }
+            ],
+            "cpu_ns": {
+              "min": 43492445,
+              "median": 48064121,
+              "max": 53067329
+            },
+            "wall_ns": {
+              "min": 43493013,
+              "median": 48065399,
+              "max": 53074005
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 42812600,
+                "wall_ns": 42814213
+              },
+              {
+                "cpu_ns": 37782749,
+                "wall_ns": 37785038
+              },
+              {
+                "cpu_ns": 35732866,
+                "wall_ns": 35733174
+              },
+              {
+                "cpu_ns": 46838306,
+                "wall_ns": 46839968
+              },
+              {
+                "cpu_ns": 33791783,
+                "wall_ns": 33792495
+              }
+            ],
+            "cpu_ns": {
+              "min": 33791783,
+              "median": 37782749,
+              "max": 46838306
+            },
+            "wall_ns": {
+              "min": 33792495,
+              "median": 37785038,
+              "max": 46839968
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 230255335,
+                "wall_ns": 230262137
+              },
+              {
+                "cpu_ns": 223357101,
+                "wall_ns": 223357219
+              },
+              {
+                "cpu_ns": 260670809,
+                "wall_ns": 260671272
+              },
+              {
+                "cpu_ns": 197986568,
+                "wall_ns": 197986575
+              },
+              {
+                "cpu_ns": 252757287,
+                "wall_ns": 252756728
+              }
+            ],
+            "cpu_ns": {
+              "min": 197986568,
+              "median": 230255335,
+              "max": 260670809
+            },
+            "wall_ns": {
+              "min": 197986575,
+              "median": 230262137,
+              "max": 260671272
+            }
+          }
+        },
+        "seeded_permutation": {
+          "order": [
+            58,
+            106,
+            30,
+            90,
+            12,
+            44,
+            103,
+            65,
+            76,
+            100,
+            72,
+            48,
+            77,
+            98,
+            60,
+            28,
+            47,
+            27,
+            3,
+            18,
+            40,
+            107,
+            9,
+            6,
+            70,
+            97,
+            93,
+            62,
+            78,
+            17,
+            74,
+            45,
+            83,
+            13,
+            75,
+            104,
+            43,
+            118,
+            61,
+            24,
+            51,
+            115,
+            79,
+            102,
+            25,
+            64,
+            117,
+            85,
+            89,
+            124,
+            7,
+            26,
+            31,
+            1,
+            52,
+            63,
+            105,
+            2,
+            86,
+            101,
+            29,
+            110,
+            49,
+            36,
+            80,
+            20,
+            41,
+            126,
+            111,
+            14,
+            23,
+            55,
+            15,
+            8,
+            53,
+            33,
+            42,
+            35,
+            32,
+            84,
+            37,
+            38,
+            21,
+            96,
+            73,
+            0,
+            57,
+            91,
+            59,
+            66,
+            92,
+            4,
+            50,
+            82,
+            116,
+            67,
+            113,
+            99,
+            120,
+            71,
+            122,
+            119,
+            109,
+            95,
+            19,
+            87,
+            94,
+            88,
+            56,
+            54,
+            68,
+            81,
+            11,
+            108,
+            125,
+            46,
+            123,
+            69,
+            10,
+            121,
+            34,
+            39,
+            22,
+            114,
+            5,
+            16,
+            112
+          ],
+          "best_positions_zero_based": [
+            0,
+            85
+          ],
+          "best_score_change_integer": "-65625901521295009518157396395916814374088704",
+          "bch_l1_integer": "1646162749046828525009784210765555000487231488",
+          "orientation_all_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 53243628,
+                "wall_ns": 53244675
+              },
+              {
+                "cpu_ns": 61926026,
+                "wall_ns": 61927667
+              },
+              {
+                "cpu_ns": 47369923,
+                "wall_ns": 47370029
+              },
+              {
+                "cpu_ns": 44922344,
+                "wall_ns": 44924023
+              },
+              {
+                "cpu_ns": 48036109,
+                "wall_ns": 48036169
+              }
+            ],
+            "cpu_ns": {
+              "min": 44922344,
+              "median": 48036109,
+              "max": 61926026
+            },
+            "wall_ns": {
+              "min": 44924023,
+              "median": 48036169,
+              "max": 61927667
+            }
+          },
+          "orientation_nonzero_pairs": {
+            "samples": [
+              {
+                "cpu_ns": 35153204,
+                "wall_ns": 35161252
+              },
+              {
+                "cpu_ns": 45094751,
+                "wall_ns": 45096077
+              },
+              {
+                "cpu_ns": 47669051,
+                "wall_ns": 47669918
+              },
+              {
+                "cpu_ns": 44190647,
+                "wall_ns": 44192206
+              },
+              {
+                "cpu_ns": 49074850,
+                "wall_ns": 49074913
+              }
+            ],
+            "cpu_ns": {
+              "min": 35153204,
+              "median": 45094751,
+              "max": 49074850
+            },
+            "wall_ns": {
+              "min": 35161252,
+              "median": 45096077,
+              "max": 49074913
+            }
+          },
+          "score_sweep": {
+            "samples": [
+              {
+                "cpu_ns": 260924064,
+                "wall_ns": 260933106
+              },
+              {
+                "cpu_ns": 291211465,
+                "wall_ns": 291217100
+              },
+              {
+                "cpu_ns": 266108780,
+                "wall_ns": 266109089
+              },
+              {
+                "cpu_ns": 247265345,
+                "wall_ns": 247281146
+              },
+              {
+                "cpu_ns": 273991658,
+                "wall_ns": 273993280
+              }
+            ],
+            "cpu_ns": {
+              "min": 247265345,
+              "median": 266108780,
+              "max": 291211465
+            },
+            "wall_ns": {
+              "min": 247281146,
+              "median": 266109089,
+              "max": 291217100
+            }
+          }
+        }
+      },
+      "archived_direct_score_sweep_one_sample": {
+        "cpu_ns": 6049376822,
+        "wall_ns": 6049382287
+      }
+    }
+  ],
+  "git_dirty_at_end": false
+}
